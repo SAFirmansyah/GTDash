@@ -1,0 +1,166 @@
+import Foundation
+
+public enum PacketParseError: Error {
+    case invalidLength
+    case decryptionFailed
+    case invalidMagicNumber
+}
+
+public struct PacketParser {
+    
+    // Magic: 0x47375330 ("G7S0")
+    private static let validMagic: Int32 = 0x47375330
+    
+    /// Parses a raw encrypted UDP payload into a refined TelemetryFrame.
+    public static func parse(rawPayload: Data, packetType: GT7PacketType = .standard) throws -> TelemetryFrame {
+        
+        guard let decryptedData = GT7Salsa20.decrypt(data: rawPayload, packetType: packetType) else {
+            throw PacketParseError.decryptionFailed
+        }
+        
+        // Ensure we have at least the base length
+        guard decryptedData.count >= 296 else {
+            throw PacketParseError.invalidLength
+        }
+        
+        // 1. Unmarshal into GT7Packet (using unsafe byte loading for safe Swift parsing)
+        let packet = decryptedData.withUnsafeBytes { buffer -> GT7Packet in
+            
+            let magic = buffer.load(fromByteOffset: 0x00, as: Int32.self)
+            
+            // Basic fields
+            let rpm = buffer.load(fromByteOffset: 0x3C, as: Float.self)
+            let speed = buffer.load(fromByteOffset: 0x4C, as: Float.self)
+            let fuelLevel = buffer.load(fromByteOffset: 0x44, as: Float.self)
+            let fuelCapacity = buffer.load(fromByteOffset: 0x48, as: Float.self)
+            let packetId = buffer.load(fromByteOffset: 0x70, as: Int32.self)
+            
+            let lapCount = buffer.load(fromByteOffset: 0x74, as: Int16.self)
+            let lapsInRace = buffer.load(fromByteOffset: 0x76, as: Int16.self)
+            
+            let bestLap = buffer.load(fromByteOffset: 0x78, as: Int32.self)
+            let lastLap = buffer.load(fromByteOffset: 0x7C, as: Int32.self)
+            let dayTime = buffer.load(fromByteOffset: 0x80, as: Int32.self)
+            
+            let currentPos = buffer.load(fromByteOffset: 0x84, as: Int16.self)
+            let totalCars = buffer.load(fromByteOffset: 0x86, as: Int16.self)
+            
+            let minAlertRPM = buffer.load(fromByteOffset: 0x88, as: Int16.self)
+            let maxAlertRPM = buffer.load(fromByteOffset: 0x8A, as: Int16.self)
+            let rawFlags = buffer.load(fromByteOffset: 0x8E, as: Int16.self)
+            
+            let gearByte = buffer.load(fromByteOffset: 0x90, as: UInt8.self)
+            let throttle = buffer.load(fromByteOffset: 0x91, as: UInt8.self)
+            let brake = buffer.load(fromByteOffset: 0x92, as: UInt8.self)
+            
+            let tyreTempFL = buffer.load(fromByteOffset: 0x60, as: Float.self)
+            let tyreTempFR = buffer.load(fromByteOffset: 0x64, as: Float.self)
+            let tyreTempRL = buffer.load(fromByteOffset: 0x68, as: Float.self)
+            let tyreTempRR = buffer.load(fromByteOffset: 0x6C, as: Float.self)
+            
+            let positionX = buffer.load(fromByteOffset: 0x04, as: Float.self)
+            let positionY = buffer.load(fromByteOffset: 0x08, as: Float.self)
+            let positionZ = buffer.load(fromByteOffset: 0x0C, as: Float.self)
+            
+            let rpsFL = buffer.load(fromByteOffset: 0xBC, as: Float.self)
+            let rpsFR = buffer.load(fromByteOffset: 0xC0, as: Float.self)
+            let rpsRL = buffer.load(fromByteOffset: 0xC4, as: Float.self)
+            let rpsRR = buffer.load(fromByteOffset: 0xC8, as: Float.self)
+            
+            return GT7Packet(
+                magic: magic,
+                position: SIMD3(positionX, positionY, positionZ),
+                velocity: SIMD3(0, 0, 0), // Not mapped fully here for brevity
+                rotation: SIMD3(0, 0, 0),
+                relativeOrientationToNorth: 0,
+                angularVelocity: SIMD3(0, 0, 0),
+                bodyHeight: 0,
+                engineRPM: rpm,
+                iv: 0,
+                fuelLevel: fuelLevel,
+                fuelCapacity: fuelCapacity,
+                speed: speed,
+                boost: 0,
+                oilPressure: 0,
+                waterTemperature: 0,
+                oilTemperature: 0,
+                tyreTempFL: tyreTempFL,
+                tyreTempFR: tyreTempFR,
+                tyreTempRL: tyreTempRL,
+                tyreTempRR: tyreTempRR,
+                packetId: packetId,
+                lapCount: lapCount,
+                lapsInRace: lapsInRace,
+                bestLapTimeMs: bestLap,
+                lastLapTimeMs: lastLap,
+                dayTimeProgression: dayTime,
+                preRaceStartPositionOrQualiPos: currentPos,
+                numCarsAtPreRace: totalCars,
+                minAlertRPM: minAlertRPM,
+                maxAlertRPM: maxAlertRPM,
+                calculatedMaxSpeed: 0,
+                simulatorFlags: rawFlags,
+                currentGear: gearByte & 0x0F,
+                suggestedGear: gearByte >> 4,
+                throttle: throttle,
+                brake: brake,
+                empty_0x93: 0,
+                roadPlaneX: SIMD3(0, 0, 0),
+                roadPlaneY: SIMD3(0, 0, 0),
+                roadPlaneZ: SIMD3(0, 0, 0),
+                roadPlaneDistance: 0,
+                wheelRPS: SIMD4(rpsFL, rpsFR, rpsRL, rpsRR),
+                tyreRadius: SIMD4(0, 0, 0, 0),
+                suspensionHeight: SIMD4(0, 0, 0, 0),
+                wheelRotationRadians: nil,
+                sway: nil,
+                heave: nil,
+                surge: nil,
+                surfaceType: nil
+            )
+        }
+        
+        // 2. Validate Magic
+        guard packet.magic == validMagic else {
+            throw PacketParseError.invalidMagicNumber
+        }
+        
+        // 3. Map into UI-friendly TelemetryFrame
+        let flags = SimulatorFlagsParser(rawFlags: packet.simulatorFlags)
+        
+        return TelemetryFrame(
+            packetId: packet.packetId,
+            rpm: packet.engineRPM,
+            minAlertRPM: packet.minAlertRPM,
+            maxAlertRPM: packet.maxAlertRPM,
+            currentGear: Int(packet.currentGear),
+            suggestedGear: Int(packet.suggestedGear),
+            speedKmh: packet.speed * 3.6,
+            speedMph: packet.speed * 2.23694,
+            position: packet.position,
+            currentFuelLiters: packet.fuelLevel,
+            fuelCapacityLiters: packet.fuelCapacity,
+            currentLap: packet.lapCount,
+            lapsInRace: packet.lapsInRace,
+            bestLapTimeMs: packet.bestLapTimeMs,
+            lastLapTimeMs: packet.lastLapTimeMs,
+            dayTimeProgressionMs: packet.dayTimeProgression,
+            currentPosition: packet.preRaceStartPositionOrQualiPos,
+            totalCars: packet.numCarsAtPreRace,
+            throttlePercentage: (Float(packet.throttle) / 255.0) * 100.0,
+            brakePercentage: (Float(packet.brake) / 255.0) * 100.0,
+            tyreTempFL: packet.tyreTempFL,
+            tyreTempFR: packet.tyreTempFR,
+            tyreTempRL: packet.tyreTempRL,
+            tyreTempRR: packet.tyreTempRR,
+            wheelRPS: packet.wheelRPS,
+            tcsActive: flags.tcsActive,
+            revLimiterActive: flags.revLimiterAlertActive,
+            lightsActive: flags.lightsActive,
+            lowBeamActive: flags.lowBeamActive,
+            highBeamActive: flags.highBeamActive,
+            handbrakeActive: flags.handBrakeActive,
+            paused: flags.isPaused
+        )
+    }
+}
