@@ -42,8 +42,8 @@ public struct GT7Packet {
     public let lapsInRace: Int16       // 0x76 (-1 for Time/Endurance races)
     
     // Timing (ms)
-    public let bestLapTime: Int32      // 0x78
-    public let lastLapTime: Int32      // 0x7C
+    public let bestLapTimeMs: Int32      // 0x78
+    public let lastLapTimeMs: Int32      // 0x7C
     public let dayTimeProgression: Int32 // 0x80
     
     // Position
@@ -59,6 +59,7 @@ public struct GT7Packet {
     public let simulatorFlags: Int16     // 0x8E
     
     public let currentGear: UInt8        // 0x90 (Bits 0-3)
+    /// Available in the packet but removed from UI per spec §5. Retained here for potential future use.
     public let suggestedGear: UInt8      // 0x90 (Bits 4-7)
     
     // Inputs

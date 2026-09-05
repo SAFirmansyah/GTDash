@@ -12,7 +12,17 @@ public struct PacketParser {
     private static let validMagic: Int32 = 0x47375330
     
     /// Parses a raw encrypted UDP payload into a refined TelemetryFrame.
-    public static func parse(rawPayload: Data, packetType: GT7PacketType = .standard) throws -> TelemetryFrame {
+    /// - Parameters:
+    ///   - rawPayload: The encrypted bytes received from the PS5 via UDP.
+    ///   - packetType: The heartbeat type that was sent — determines which XOR constant to use (§2.3).
+    ///   - sessionMaxRPMObserved: The highest RPM seen so far this session. Used as the RPM bar
+    ///     scaling fallback if maxAlertRPM is zero/unavailable (§5). The caller (TelemetryCoordinator)
+    ///     is responsible for tracking and updating this value across frames.
+    public static func parse(
+        rawPayload: Data,
+        packetType: GT7PacketType = .standard,
+        sessionMaxRPMObserved: Float = 0
+    ) throws -> TelemetryFrame {
         
         guard let decryptedData = GT7Salsa20.decrypt(data: rawPayload, packetType: packetType) else {
             throw PacketParseError.decryptionFailed
@@ -124,17 +134,18 @@ public struct PacketParser {
         guard packet.magic == validMagic else {
             throw PacketParseError.invalidMagicNumber
         }
-        
+
         // 3. Map into UI-friendly TelemetryFrame
         let flags = SimulatorFlagsParser(rawFlags: packet.simulatorFlags)
-        
+
         return TelemetryFrame(
             packetId: packet.packetId,
             rpm: packet.engineRPM,
             minAlertRPM: packet.minAlertRPM,
             maxAlertRPM: packet.maxAlertRPM,
             currentGear: Int(packet.currentGear),
-            suggestedGear: Int(packet.suggestedGear),
+            // suggestedGear intentionally omitted — removed from UI per spec §5.
+            sessionMaxRPMObserved: max(sessionMaxRPMObserved, packet.engineRPM),
             speedKmh: packet.speed * 3.6,
             speedMph: packet.speed * 2.23694,
             position: packet.position,
@@ -154,13 +165,16 @@ public struct PacketParser {
             tyreTempRL: packet.tyreTempRL,
             tyreTempRR: packet.tyreTempRR,
             wheelRPS: packet.wheelRPS,
+            isCarOnTrack: flags.isCarOnTrack,
+            paused: flags.isPaused,
+            isLoadingOrProcessing: flags.isLoadingOrProcessing,
             tcsActive: flags.tcsActive,
             revLimiterActive: flags.revLimiterAlertActive,
             lightsActive: flags.lightsActive,
             lowBeamActive: flags.lowBeamActive,
             highBeamActive: flags.highBeamActive,
             handbrakeActive: flags.handBrakeActive,
-            paused: flags.isPaused
+            asmActive: flags.asmActive
         )
     }
 }
