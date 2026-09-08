@@ -65,7 +65,7 @@ public struct TelemetryFrame {
     public let tyreTempFR: Float
     public let tyreTempRL: Float
     public let tyreTempRR: Float
-    /// Wheel rotations per second (FL, FR, RL, RR). Used by WheelSlipEstimator (§5.1).
+    /// Wheel rotations per second (FL, FR, RL, RR).
     public let wheelRPS: SIMD4<Float>
 
     // MARK: - Simulator Flags (offset 0x8E)

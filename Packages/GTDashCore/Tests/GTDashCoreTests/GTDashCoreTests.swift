@@ -30,25 +30,6 @@ final class GTDashCoreTests: XCTestCase {
         XCTAssertEqual(HeartRateZoneClassifier.classify(bpm: 180), .zone5Maximum)
     }
 
-    func testWheelSlipEstimator() {
-        // Equal speed and wheel RPS -> zero slip
-        let normalResult = WheelSlipEstimator.evaluate(
-            wheelRPS: SIMD4<Float>(10, 10, 10, 10),
-            vehicleSpeedMs: 20.73, // 10 * 2π * 0.33 = 20.73 m/s
-            tyreRadius: SIMD4<Float>(0.33, 0.33, 0.33, 0.33)
-        )
-        XCTAssertFalse(normalResult.isWheelspinActive)
-        XCTAssertFalse(normalResult.isLockupActive)
-
-        // Excessive rear wheel RPS -> wheelspin
-        let spinResult = WheelSlipEstimator.evaluate(
-            wheelRPS: SIMD4<Float>(10, 10, 20, 20),
-            vehicleSpeedMs: 20.73,
-            tyreRadius: SIMD4<Float>(0.33, 0.33, 0.33, 0.33)
-        )
-        XCTAssertTrue(spinResult.isWheelspinActive)
-    }
-
     func testMockTelemetryGenerator() {
         let generator = MockTelemetryGenerator()
         let frame = generator.nextFrame()
