@@ -90,4 +90,13 @@ public struct TelemetryFrame {
     public let handbrakeActive: Bool
     /// ASM (Active Stability Management) is intervening (Bit 10).
     public let asmActive: Bool
+
+    // MARK: - Extended Motion (Packets B & ~)
+    public let wheelRotationRadians: SIMD4<Float>?
+    public let sway: Float?
+    public let heave: Float?
+    public let surge: Float?
+
+    // MARK: - Extended Surface (Packet C)
+    public let surfaceType: (fl: UInt8, fr: UInt8, rl: UInt8, rr: UInt8)?
 }

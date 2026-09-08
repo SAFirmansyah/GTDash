@@ -76,6 +76,30 @@ public struct PacketParser {
             let rpsFR = buffer.load(fromByteOffset: 0xC0, as: Float.self)
             let rpsRL = buffer.load(fromByteOffset: 0xC4, as: Float.self)
             let rpsRR = buffer.load(fromByteOffset: 0xC8, as: Float.self)
+
+            var wheelRotationRadians: SIMD4<Float>? = nil
+            var sway: Float? = nil
+            var heave: Float? = nil
+            var surge: Float? = nil
+            if buffer.count >= 316 {
+                let rotFL = buffer.load(fromByteOffset: 0x128, as: Float.self)
+                let rotFR = buffer.load(fromByteOffset: 0x12C, as: Float.self)
+                let rotRL = buffer.load(fromByteOffset: 0x130, as: Float.self)
+                let rotRR = buffer.load(fromByteOffset: 0x134, as: Float.self)
+                wheelRotationRadians = SIMD4(rotFL, rotFR, rotRL, rotRR)
+                sway = buffer.load(fromByteOffset: 0x13C, as: Float.self)
+                heave = buffer.load(fromByteOffset: 0x140, as: Float.self)
+                surge = buffer.load(fromByteOffset: 0x144, as: Float.self)
+            }
+
+            var surfaceType: (UInt8, UInt8, UInt8, UInt8)? = nil
+            if buffer.count >= 368 {
+                let sFL = buffer.load(fromByteOffset: 0x158, as: UInt8.self)
+                let sFR = buffer.load(fromByteOffset: 0x159, as: UInt8.self)
+                let sRL = buffer.load(fromByteOffset: 0x15A, as: UInt8.self)
+                let sRR = buffer.load(fromByteOffset: 0x15B, as: UInt8.self)
+                surfaceType = (sFL, sFR, sRL, sRR)
+            }
             
             return GT7Packet(
                 magic: magic,
@@ -122,11 +146,11 @@ public struct PacketParser {
                 wheelRPS: SIMD4(rpsFL, rpsFR, rpsRL, rpsRR),
                 tyreRadius: SIMD4(0, 0, 0, 0),
                 suspensionHeight: SIMD4(0, 0, 0, 0),
-                wheelRotationRadians: nil,
-                sway: nil,
-                heave: nil,
-                surge: nil,
-                surfaceType: nil
+                wheelRotationRadians: wheelRotationRadians,
+                sway: sway,
+                heave: heave,
+                surge: surge,
+                surfaceType: surfaceType
             )
         }
         
@@ -137,6 +161,13 @@ public struct PacketParser {
 
         // 3. Map into UI-friendly TelemetryFrame
         let flags = SimulatorFlagsParser(rawFlags: packet.simulatorFlags)
+
+        let surfaceTypeTuple: (fl: UInt8, fr: UInt8, rl: UInt8, rr: UInt8)?
+        if let st = packet.surfaceType {
+            surfaceTypeTuple = (fl: st.0, fr: st.1, rl: st.2, rr: st.3)
+        } else {
+            surfaceTypeTuple = nil
+        }
 
         return TelemetryFrame(
             packetId: packet.packetId,
@@ -174,7 +205,12 @@ public struct PacketParser {
             lowBeamActive: flags.lowBeamActive,
             highBeamActive: flags.highBeamActive,
             handbrakeActive: flags.handBrakeActive,
-            asmActive: flags.asmActive
+            asmActive: flags.asmActive,
+            wheelRotationRadians: packet.wheelRotationRadians,
+            sway: packet.sway,
+            heave: packet.heave,
+            surge: packet.surge,
+            surfaceType: surfaceTypeTuple
         )
     }
 }
