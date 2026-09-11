@@ -1,25 +1,24 @@
 import SwiftUI
+import GTDashCore
 
 public struct Lap_Delta: View {
-    public var deltaSeconds: Float?
-    public var deltaString: String
+    public var result: LiveDeltaEngine.DeltaResult
 
-    public init(deltaSeconds: Float? = 0.755, deltaString: String = "+0,755") {
-        self.deltaSeconds = deltaSeconds
-        self.deltaString = deltaString
+    public init(result: LiveDeltaEngine.DeltaResult = LiveDeltaEngine.DeltaResult(deltaSeconds: 0.755, formattedDelta: "+0,755", isFasterThanBest: false)) {
+        self.result = result
     }
 
     private var deltaColor: Color {
-        guard let delta = deltaSeconds else { return .white }
-        return delta < 0 ? .green : .yellow
+        guard let isFaster = result.isFasterThanBest else { return .white }
+        return isFaster ? .green : .yellow
     }
 
     public var body: some View {
         VStack(spacing: 2) {
             Text("DELTA")
                 .font(GTFont.monoTitle(size: 14))
-                .foregroundStyle(.secondary)
-            Text(deltaString)
+                .foregroundStyle(GTColor.textWhite)
+            Text(result.formattedDelta)
                 .font(GTFont.monoContent(size: 36))
                 .foregroundStyle(deltaColor)
                 .minimumScaleFactor(0.7)
@@ -32,8 +31,8 @@ public struct Lap_Delta: View {
 
 #Preview {
     HStack {
-        Lap_Delta(deltaSeconds: 0.755, deltaString: "+0,755")
-        Lap_Delta(deltaSeconds: -0.245, deltaString: "-0,245")
+        Lap_Delta(result: LiveDeltaEngine.DeltaResult(deltaSeconds: 0.755, formattedDelta: "+0,755", isFasterThanBest: false))
+        Lap_Delta(result: LiveDeltaEngine.DeltaResult(deltaSeconds: -0.245, formattedDelta: "-0,245", isFasterThanBest: true))
     }
     .padding()
     .background(Color.black)

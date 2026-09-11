@@ -11,7 +11,7 @@ public struct Speed: View {
         VStack(spacing: 2) {
             Text("SPEED")
                 .font(GTFont.monoTitle(size: 12))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(GTColor.textWhite)
             Text(String(format: "%.1f", speedKmh))
                 .font(GTFont.monoContent(size: 40))
                 .foregroundStyle(GTColor.textWhite)

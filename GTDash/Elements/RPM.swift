@@ -11,11 +11,12 @@ public struct RPM: View {
         VStack(spacing: 2) {
             Text("RPM")
                 .font(GTFont.monoTitle(size: 12))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(GTColor.textWhite)
             Text("\(Int(rpm))")
                 .font(GTFont.monoContent(size: 24))
                 .foregroundStyle(GTColor.textWhite)
         }
+        .padding(.bottom, -10)
     }
 }
 

@@ -14,13 +14,29 @@
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
-	<key>NSLocalNetworkUsageDescription</key>
-	<string>GTDash requires local network access to communicate with Gran Turismo 7 telemetry on your PlayStation 5.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>GTDash requires Bluetooth access to connect to heart rate monitors.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>GTDash requires access to read your heart rate data.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>GTDash requires access to update heart rate metrics.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>GTDash requires local network access to communicate with Gran Turismo 7 telemetry on your PlayStation 5.</string>
+	<key>UIStatusBarHidden</key>
+	<true/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIImageName</key>
+		<string></string>
+	</dict>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+	</array>
 </dict>
 </plist>

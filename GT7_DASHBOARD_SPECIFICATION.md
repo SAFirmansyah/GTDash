@@ -184,7 +184,7 @@ The user selects or the app auto-detects the active source in Settings; the rest
 |  TYRE TEMPS (°C)                  |                   -0.245                      |  PEDAL INPUT METRICS          |
 |  +-------------+-------------+    |         (Green Faster / Red Slower)           |  Throttle: [||||||||||] 100%  |
 |  | FL: 84°C    | FR: 86°C    |    |                                               |  Brake:    [          ]   0%  |
-|  | [|||||   ]  | [|||||   ]  |    |                                               |                               |
+|  | [|||||   ]  | [|||||   ]  |    |                                               |  Boost: [----|++++++]  +62%   |
 |  +-------------+-------------+    |                                               |                               |
 |  | RL: 82°C    | RR: 85°C    |    |                                               |                               |
 |  | [|||||   ]  | [|||||   ]  |    |                                               |                               |
@@ -218,6 +218,7 @@ The user selects or the app auto-detects the active source in Settings; the rest
 | **Right** | **Fuel Per Lap** | **Derived** | Computed at the completion of each lap: `Fuel_At_Lap_Start - Fuel_At_Lap_End`. Maintained as a running average. |
 | **Right** | **Fuel Laps Left** | **Derived** | `CurrentFuel / AverageFuelPerLap`. Includes low-fuel warning threshold (< 1.5 laps). |
 | **Right** | **Pedal Inputs** | **Native UDP** | Offset `0x91` (`Throttle`, 0-255) & Offset `0x92` (`Brake`, 0-255). Displayed as reactive vertical/horizontal bars. |
+| **Right** | **Boost Pressure** | **Native + Logic** | Offset `0x50` (`float` raw turbo boost). See §5.4 for the bar conversion and the ±100% normalization used for display. Gated by the `HasTurbo` flag (`SimulatorFlags` bit 4) — hidden or flatlined for naturally-aspirated cars. |
 
 ### 5.1 Confirmed Fields Not Yet Wired Into the UI (Build Backlog)
 
@@ -226,7 +227,7 @@ The community-reverse-engineered packet structure exposes considerably more than
 | Category | Fields | Availability |
 | :--- | :--- | :--- |
 | **Position & motion** | World position (X/Y/Z), world velocity (X/Y/Z), rotation (pitch/yaw/roll), orientation relative to north, angular velocity (per axis), body height | Base packet (A/B/`~`/C) |
-| **Powertrain (extra)** | Clutch, boost pressure (offset by +1: 1.0 = 0 bar), gear ratios (1st–8th), transmission RPM/top speed | Base packet |
+| **Powertrain (extra)** | Clutch, gear ratios (1st–8th), transmission RPM/top speed | Base packet |
 | **Temperatures (extra)** | Oil temperature, oil pressure, water temperature | Base packet |
 | **Suspension & wheels** | Tyre suspension height (per wheel), tyre radius (per wheel), wheel rotation speed / RPS (per wheel) — enables slip-ratio calculation (wheel speed vs. car speed) for a wheelspin/traction indicator | Base packet |
 | **Extended motion** | Wheel rotation (radians), Sway, Heave, Surge, + one unidentified filler float (direction-related) | Packet `'B'` / `'~'` only |
@@ -251,8 +252,8 @@ The Shift LED Bar currently derives its progressive fill purely from RPM relativ
 * **Why:** `MaxAlertRPM` is a shift-point *suggestion* threshold, not the actual hard rev limiter — the two can differ per car/tune, so inferring rev-limit state from RPM alone can flash the strip early or late relative to when the limiter is actually cutting power.
 * **Recommended logic:**
   * `RPM < MinAlertRPM` → LEDs off / dim.
-  * `MinAlertRPM ≤ RPM < MaxAlertRPM` → progressive green→amber→red fill (existing behavior, §8.1 color gradient).
-  * `RevLimiterActive == true` → override the progressive fill: full-strip flashing at the Magenta/Cyan rev-limit color (§8.1), regardless of the exact RPM value, since this is the ground-truth signal that the limiter is actually cutting power right now.
+  * `MinAlertRPM ≤ RPM < MaxAlertRPM` → progressive green→amber→red fill (existing behavior, §9.1 color gradient).
+  * `RevLimiterActive == true` → override the progressive fill: full-strip flashing at the Magenta/Cyan rev-limit color (§9.1), regardless of the exact RPM value, since this is the ground-truth signal that the limiter is actually cutting power right now.
 * This keeps the LED bar's shift-point guidance driven by RPM (smooth, predictive) while its rev-limit *alert* state is driven by the authoritative flag (accurate, not inferred).
 
 ### 5.3 Race Mode Toggle: Sprint (Lap-Based) vs. Endurance (Time-Based)
@@ -269,6 +270,21 @@ To support endurance/time-based races alongside standard sprint races, the Left 
 **Pause handling:** the same `SimulatorFlags` bitfield already used for Lights/Handbrake/TCS/RevLimiterActive (§5, §5.2) also exposes a **`Paused`** bit (confirmed via the community `granturismo` client library's flag set, alongside a separate `LoadingOrProcessing` bit). The Elapsed Time stopwatch must check this flag every frame and **freeze** while `Paused == true`, resuming only once it clears — this avoids the stopwatch drifting ahead during a paused game (menu, replay review, etc.) the way a naive wall-clock timer would.
 
 **Mode selection:** since `LapsInRace` reliably distinguishes the two race types (a real number for sprint races vs. `-1`/unlimited for endurance formats), the dashboard can auto-switch modes from that same field, with a manual override toggle in Settings for edge cases the auto-detection doesn't cover.
+
+### 5.4 Boost Pressure: Bar Conversion & ±100% Normalization
+
+**Step 1 — convert raw value to bar:** `Boost (bar) = RawValue − 1.0`. This matches the community-confirmed behavior where `1.0` raw = `0` bar (no boost/atmospheric), so values below `1.0` raw represent vacuum (negative bar) and values above represent positive boost.
+
+**Step 2 — normalize to a ±100% scale.** Unlike the RPM Bar (§5), which has a reasonably reliable native ceiling (`MaxAlertRPM`), boost pressure has **no equivalent native max-boost field** — the raw value's documented range is open-ended on the positive side (`[0, ∞?]`), so the positive scale must be handled the same way the RPM Bar's fallback case is: dynamically, from session-observed data.
+
+* **Negative side (vacuum, −100% to 0%):** the raw value's floor is `0.0` (giving `−1.0` bar), which appears to be a fixed, physically-grounded floor (full vacuum) rather than something that varies by car. Use this as a fixed anchor:
+  `Percentage = Boost(bar) × 100` for `Boost(bar) < 0` → e.g. `−0.5` bar → `−50%`, `−1.0` bar (raw `0.0`) → `−100%`.
+* **Positive side (boost, 0% to +100%):** since there's no native ceiling, track the **highest boost value observed for the current car this session** as a running `max_observed_bar`, and scale against it:
+  `Percentage = (Boost(bar) / max_observed_bar) × 100`, clamped to 100%.
+  `max_observed_bar` updates upward whenever a new peak is seen (starting from a small nonzero default, e.g. `0.1` bar, to avoid a divide-by-zero before the first real boost reading arrives) and should reset when the car changes (since different cars have very different boost ceilings).
+* **Naturally-aspirated cars:** since these should sit at/near `0` bar constantly, gate the whole feature on the `HasTurbo` flag (bit 4, `SimulatorFlags`) — don't show a boost gauge, or show a fixed `0%`, for cars without forced induction.
+
+**⚠️ Verification note:** the `0.0` raw-value vacuum floor and the general `RawValue − 1.0` conversion are both community-documented but carry some uncertainty in the source material (the raw range is annotated with a `?` for its upper bound). Validate against a live capture across a few different cars (one high-boost turbo car, one mild-boost car, one N/A car) before shipping, the same way the RPM Bar's `MaxAlertRPM` assumption should be spot-checked.
 
 ---
 
@@ -342,7 +358,7 @@ The live delta provides continuous micro-second feedback comparing the driver's 
   |        • Center: Gear, Speed, Live Delta (vs Best Lap)                      |
   |        • Top: Shift LEDs, RPM Bar, Lights, TCS Badge, ♥ BPM Vitals          |
   |        • Left: Position (P/Total), Current Lap, Race Laps/Elapsed+InGameClock (toggle), 4x Tyre Temps |
-  |        • Right: Lap Timings, Fuel Strategy, Pedal Input Bars                |
+  |        • Right: Lap Timings, Fuel Strategy, Pedal Input Bars, Boost Gauge   |
   +-----------------------------------------------------------------------------+
 ```
 
@@ -359,9 +375,86 @@ The live delta provides continuous micro-second feedback comparing the driver's 
 
 ---
 
-## 8. Design System & Aesthetics (Premium Sim-Racing Feel)
+## 8. In-App Voice Assistant (On-Device LLM)
 
-### 8.1 Color Palette
+A tap-to-toggle voice interface lets the driver ask questions about the current session ("how's my fuel looking?", "what's my gap to best lap?") and receive a spoken reply, without taking their hands off the wheel to read text. The language model itself is **on-device** and **not yet selected/built** — this section specs the surrounding pipeline so the rest of the app (mic capture, telemetry context, speech output) can be built and tested now, with the actual model swapped in later via a stub (see §8.4).
+
+### 8.1 Interaction Model: Tap-to-Toggle
+
+* **Tap once** to start listening (mic activates, visual "listening" state shown — e.g. a pulsing waveform or glowing button).
+* **Tap again** to stop listening and submit whatever was captured for processing; alternatively, auto-stop after a short silence timeout (~1.5–2s of no speech) as a convenience, with the manual tap always available as an override.
+* This is distinct from hold-to-talk (press-and-hold) — tap-to-toggle keeps both hands free once activated, which fits a driving context where a sustained hold isn't practical.
+* While a response is being generated/spoken, the button should show a distinct "busy" state and ignore further taps until the reply finishes (or a tap during playback could interrupt/cancel the reply — worth a UX decision, but default to *not* interruptible for v1 to keep the state machine simple).
+
+### 8.2 Pipeline
+
+```
+[Tap-to-Toggle Button]
+        │  (tap: start)
+        v
+[AVAudioEngine mic tap] ──► [SFSpeechRecognizer, on-device mode]
+        │  (tap again, or silence timeout: stop)
+        v
+  Transcribed text
+        │
+        v
+[Telemetry Snapshot Builder] ──► compact JSON/text of current TelemetryCoordinator state
+        │                          (lap, position, fuel %, tyre temps, gap-to-best, etc.)
+        v
+[VoiceAssistantBackend.respond(to:context:)] ──► on-device LLM (§8.4)
+        │
+        v
+   Response text
+        │
+        v
+[AVSpeechSynthesizer] ──► spoken reply
+```
+
+### 8.3 Speech I/O (Swift-native, no dependency needed)
+
+* **Speech-to-Text:** `SFSpeechRecognizer` with `requiresOnDeviceRecognition = true`, paired with `AVAudioEngine` for the mic tap. On-device keeps this consistent with the on-device LLM decision (§8.4) — no network dependency for either half of the pipeline.
+* **Text-to-Speech:** `AVSpeechSynthesizer`. Keep replies short by design (enforced via the model's system prompt/instructions once built) — a driver doesn't want a paragraph read aloud mid-corner.
+* **Audio session:** `AVAudioSession` category `.playAndRecord`; needs testing against whatever Bluetooth audio device the user has active (e.g. a racing wheel's audio passthrough, or a BLE heart rate strap's own companion app), since simultaneous mic capture and playback across shared Bluetooth audio hardware can be finicky.
+
+### 8.4 The "Container" Pattern: Building Against a Stub Before the Model Exists
+
+**Yes — this is a normal and recommended way to build this.** Define a small protocol now that represents "something that can answer a question given telemetry context," and build the entire mic → transcription → context → speech pipeline against that protocol. Swap in the real on-device model later by writing one new file that conforms to it — nothing else in the app needs to change.
+
+```swift
+protocol VoiceAssistantBackend {
+    func respond(to question: String, context: TelemetrySnapshot) async -> String
+}
+
+// Stub implementation — ships today, lets you build/test the full pipeline now.
+struct StubVoiceAssistantBackend: VoiceAssistantBackend {
+    func respond(to question: String, context: TelemetrySnapshot) async -> String {
+        // Simple canned/rule-based responses so the rest of the app is testable end-to-end.
+        if question.lowercased().contains("fuel") {
+            return "You have \(context.fuelPercent) percent fuel, about \(context.fuelLapsLeft) laps left."
+        }
+        return "I heard: \(question). The real model isn't wired up yet."
+    }
+}
+
+// Later, once the on-device model is ready:
+// struct OnDeviceLLMBackend: VoiceAssistantBackend { ... }
+```
+
+The rest of the pipeline (mic capture, `SFSpeechRecognizer`, `TelemetrySnapshot` builder, `AVSpeechSynthesizer`) depends only on the `VoiceAssistantBackend` protocol, never on a concrete implementation — this is the same pattern already used for `HeartRateSource` (§3.1) elsewhere in this spec. The practical benefit: the entire tap-to-toggle UX, telemetry-context assembly, and voice output can be built, demoed, and tested now, well before the on-device model itself is finished — and swapping the stub for the real model later is a one-file change.
+
+### 8.5 On-Device Model Considerations (For Later)
+
+Since the model itself isn't selected yet, a few things worth deciding when that time comes:
+* **Apple's on-device Foundation Models framework** (if targeting a recent enough OS/hardware baseline) vs. a self-hosted small model via **MLX Swift** — a tradeoff between using Apple's managed on-device model versus more control/customizability with your own.
+* **Context window budget** — the `TelemetrySnapshot` should stay compact (a handful of key-value pairs, not the full raw packet) so it fits comfortably alongside the transcribed question and system instructions within whatever context limit the chosen on-device model has.
+* **Latency expectations** — on-device inference avoids network round-trip time, but is still bounded by on-device compute; worth setting a target (e.g. sub-2-second response) and testing against it once a model is chosen, since a driver won't wait long for an answer.
+* **Privacy Entitlements (`Info.plist`):** `NSMicrophoneUsageDescription` and `NSSpeechRecognitionUsageDescription` are both required in addition to the entitlements already listed in §7.3.
+
+---
+
+## 9. Design System & Aesthetics (Premium Sim-Racing Feel)
+
+### 9.1 Color Palette
 * **Background:** Deep OLED Black (`#08090C`) with subtle dark carbon cards (`#12151B`).
 * **Accents & Telemetry Glow:**
   * **Shift LEDs:** Progressive gradient:
@@ -384,7 +477,7 @@ The live delta provides continuous micro-second feedback comparing the driver's 
 
 ---
 
-## 9. Project Roadmap & Implementation Phases
+## 10. Project Roadmap & Implementation Phases
 
 ### Phase 1: Specifications & Network Skeleton (Current Phase)
 - [x] Complete technical requirements, telemetry mapping, and multi-source biometric integration document.
@@ -402,6 +495,7 @@ The live delta provides continuous micro-second feedback comparing the driver's 
 - [ ] Lap timing, lap history, and fuel consumption calculation engine.
 - [ ] Coordinate-based track delta calculator.
 - [ ] Race Mode logic: `LapsInRace`-based auto-detection (Sprint vs. Endurance), local pausable stopwatch for Elapsed Time (checks `Paused` flag each frame), native In-Game Time of Day parsing (offset `0x80`), and manual override toggle (§5.3).
+- [ ] Boost Pressure logic: raw-to-bar conversion, ±100% normalization with fixed vacuum floor and per-car session-peak positive scaling, `HasTurbo`-gated display, reset on car change (§5.4).
 - [ ] Wheel-slip estimator (wheel RPS vs. car speed) for a traction/wheelspin signal.
 - [ ] Driver Aids & Status Flags parser: TCS active, `RevLimiterActive` — wire `RevLimiterActive` into the Shift LED Bar's full-strip flash state (§5.2).
 
@@ -409,7 +503,7 @@ The live delta provides continuous micro-second feedback comparing the driver's 
 - [ ] Center module: Massive Gear indicator, Speedometer, and Delta gauge.
 - [ ] Top module: Shift LED progressive bar (RPM-driven fill, `RevLimiterActive`-driven flash per §5.2), RPM Bar (car-max-scaled gradation lines per §5), Active Lights, TCS Active badge, Status indicators, and Animated Heart Rate BPM badge.
 - [ ] Left module: Position tracker (P/Total), Lap counter with Race-Laps/Elapsed-Time+In-Game-Clock toggle (§5.3), 4-Wheel Tyre temperature card.
-- [ ] Right module: Lap time board (Last/Best), Fuel strategy module, and Pedal input bars.
+- [ ] Right module: Lap time board (Last/Best), Fuel strategy module, Pedal input bars, and Boost Pressure gauge (±100%, §5.4).
 
 ### Phase 4: Network Pairing & Polish
 - [ ] Pre-Race Setup & Connection screen (§2.4): IP/server address entry (first-class, cross-subnet-capable — not just an auto-discovery fallback), auto-discovery, Test Connection flow, persistent connection status indicator, HR source picker, persisted last-used address.
@@ -418,3 +512,11 @@ The live delta provides continuous micro-second feedback comparing the driver's 
 - [ ] Packet sequence/loss handling — verify presence of a sequence counter against the reference parser and drop/interpolate on out-of-order or missing frames.
 - [ ] Screen wake lock (`UIApplication.shared.isIdleTimerDisabled = true`) during racing sessions.
 - [ ] Haptic feedback on shift point (optional iPhone Taptic Engine pulse).
+
+### Phase 5: In-App Voice Assistant (§8)
+- [ ] Tap-to-toggle mic UI with listening/busy states.
+- [ ] `SFSpeechRecognizer` (on-device) + `AVAudioEngine` mic capture pipeline.
+- [ ] `TelemetrySnapshot` builder — compact context object from `TelemetryCoordinator` state.
+- [ ] `VoiceAssistantBackend` protocol + `StubVoiceAssistantBackend` (canned/rule-based responses) to unblock building/testing the full pipeline ahead of the real model (§8.4).
+- [ ] `AVSpeechSynthesizer` reply playback, including Bluetooth-audio-sharing testing.
+- [ ] Swap in the real on-device model once selected/built (one-file change against the existing protocol).

@@ -11,7 +11,7 @@ public struct Current_Lap: View {
         VStack(spacing: 2) {
             Text("LAP#")
                 .font(GTFont.monoTitle(size: 12))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(GTColor.textWhite)
             Text("\(currentLap)")
                 .font(GTFont.monoContent(size: 36))
                 .foregroundStyle(GTColor.textWhite)

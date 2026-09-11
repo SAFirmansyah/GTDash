@@ -1,28 +1,27 @@
+//
+//  Indicator_Lights.swift
+//  GTDashCore
+//
+//  Bound to the `Lights` flag (SimulatorFlags bit 7) — confirmed in UI spec §5
+//  (not HighBeam/LowBeam, despite the earlier "High beam indicator" working title).
+//
+
 import SwiftUI
 
 public struct Indicator_Lights: View {
     public var isActive: Bool
-    public var isHighBeam: Bool
 
-    public init(isActive: Bool = true, isHighBeam: Bool = false) {
+    public init(isActive: Bool = true) {
         self.isActive = isActive
-        self.isHighBeam = isHighBeam
     }
 
     public var body: some View {
-        ZStack {
-            Circle()
-                .fill(GTColor.indicatorBackground)
-            Image(systemName: isHighBeam ? "headlights.beam.high.fill" : "headlights.beam.low.fill")
-                .font(.system(size: 16, weight: .bold))
-                .foregroundStyle(Color.white.opacity(isActive ? 1.0 : 0.1))
-        }
-        .frame(width: 34, height: 34)
+        IndicatorBadge(systemImageName: "headlight.high.beam.fill", isActive: isActive)
     }
 }
 
 #Preview {
-    HStack {
+    HStack(spacing: 12) {
         Indicator_Lights(isActive: true)
         Indicator_Lights(isActive: false)
     }

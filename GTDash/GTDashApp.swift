@@ -5,7 +5,7 @@ import GTDashCore
 struct GTDashApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SetupView()
         }
     }
 }

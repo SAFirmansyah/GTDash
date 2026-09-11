@@ -1,23 +1,23 @@
 import SwiftUI
 
 public struct Tyre_Temp: View {
-    public var tempFL: Float
-    public var tempFR: Float
-    public var tempRL: Float
-    public var tempRR: Float
+    public var tyreTempFL: Float
+    public var tyreTempFR: Float
+    public var tyreTempRL: Float
+    public var tyreTempRR: Float
 
-    public init(tempFL: Float = 94, tempFR: Float = 88, tempRL: Float = 81, tempRR: Float = 79) {
-        self.tempFL = tempFL
-        self.tempFR = tempFR
-        self.tempRL = tempRL
-        self.tempRR = tempRR
+    public init(tyreTempFL: Float = 94, tyreTempFR: Float = 88, tyreTempRL: Float = 81, tyreTempRR: Float = 79) {
+        self.tyreTempFL = tyreTempFL
+        self.tyreTempFR = tyreTempFR
+        self.tyreTempRL = tyreTempRL
+        self.tyreTempRR = tyreTempRR
     }
 
     public var body: some View {
         VStack(spacing: 8) {
             Text("TYRE")
                 .font(GTFont.monoTitle(size: 12))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(GTColor.textWhite)
 
             ZStack {
                 // Chassis Axle Graphic
@@ -31,22 +31,22 @@ public struct Tyre_Temp: View {
                     HStack(spacing: 8) {
                         // FL Temp Text
                         HStack(spacing: 2) {
-                            Text("\(Int(tempFL))")
+                            Text("\(Int(tyreTempFL))")
                                 .font(GTFont.monoContent(size: 16))
                             Text("°C")
                                 .font(GTFont.monoUnit(size: 16))
                         }
                         .foregroundStyle(GTColor.textWhite)
 
-                        SingleTyreBox(label: "FL", temp: tempFL)
+                        SingleTyreBox(label: "FL", temp: tyreTempFL)
 
                         Spacer().frame(width: 30)
 
-                        SingleTyreBox(label: "FR", temp: tempFR)
+                        SingleTyreBox(label: "FR", temp: tyreTempFR)
 
                         // FR Temp Text
                         HStack(spacing: 2) {
-                            Text("\(Int(tempFR))")
+                            Text("\(Int(tyreTempFR))")
                                 .font(GTFont.monoContent(size: 16))
                             Text("°C")
                                 .font(GTFont.monoUnit(size: 16))
@@ -58,22 +58,22 @@ public struct Tyre_Temp: View {
                     HStack(spacing: 8) {
                         // RL Temp Text
                         HStack(spacing: 2) {
-                            Text("\(Int(tempRL))")
+                            Text("\(Int(tyreTempRL))")
                                 .font(GTFont.monoContent(size: 16))
                             Text("°C")
                                 .font(GTFont.monoUnit(size: 16))
                         }
                         .foregroundStyle(GTColor.textWhite)
 
-                        SingleTyreBox(label: "RL", temp: tempRL)
+                        SingleTyreBox(label: "RL", temp: tyreTempRL)
 
                         Spacer().frame(width: 30)
 
-                        SingleTyreBox(label: "RR", temp: tempRR)
+                        SingleTyreBox(label: "RR", temp: tyreTempRR)
 
                         // RR Temp Text
                         HStack(spacing: 2) {
-                            Text("\(Int(tempRR))")
+                            Text("\(Int(tyreTempRR))")
                                 .font(GTFont.monoContent(size: 16))
                             Text("°C")
                                 .font(GTFont.monoUnit(size: 16))
@@ -102,7 +102,7 @@ struct SingleTyreBox: View {
                 .font(GTFont.monoTitle(size: 12))
                 .foregroundStyle(Color.black.opacity(0.8))
         }
-        .frame(width: 32, height: 48)
+        .frame(width: 40, height: 70)
         .overlay(
             RoundedRectangle(cornerRadius: 4)
                 .strokeBorder(colors.stroke, lineWidth: 3)

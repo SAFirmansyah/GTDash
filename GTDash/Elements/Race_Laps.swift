@@ -11,7 +11,7 @@ public struct Race_Laps: View {
         VStack(spacing: 2) {
             Text("LAPS")
                 .font(GTFont.monoTitle(size: 12))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(GTColor.textWhite)
             Text("\(lapsInRace)")
                 .font(GTFont.monoContent(size: 36))
                 .foregroundStyle(GTColor.textWhite)

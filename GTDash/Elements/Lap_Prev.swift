@@ -11,7 +11,7 @@ public struct Lap_Prev: View {
         VStack(spacing: 2) {
             Text("PREV LAP")
                 .font(GTFont.monoTitle(size: 14))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(GTColor.textWhite)
             Text(timeString)
                 .font(GTFont.monoContent(size: 36))
                 .foregroundStyle(GTColor.textWhite)

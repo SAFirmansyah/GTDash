@@ -11,7 +11,7 @@ public struct Lap_Best: View {
         VStack(spacing: 2) {
             Text("BEST LAP")
                 .font(GTFont.monoTitle(size: 14))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(GTColor.textWhite)
             Text(timeString)
                 .font(GTFont.monoContent(size: 36))
                 .foregroundStyle(Color.purple)

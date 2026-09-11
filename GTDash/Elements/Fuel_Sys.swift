@@ -15,7 +15,7 @@ public struct Fuel_Sys: View {
         VStack(spacing: 4) {
             Text("FUEL")
                 .font(GTFont.monoTitle(size: 12))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(GTColor.textWhite)
 
             HStack(alignment: .bottom, spacing: 0) {
                 // Column 1: FUEL LEFT

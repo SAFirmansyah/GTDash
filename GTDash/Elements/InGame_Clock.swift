@@ -11,7 +11,7 @@ public struct InGame_Clock: View {
         VStack(spacing: 2) {
             Text("CLOCK")
                 .font(GTFont.monoTitle(size: 12))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(GTColor.textWhite)
             Text(timeString)
                 .font(GTFont.monoContent(size: 20))
                 .foregroundStyle(GTColor.textWhite)

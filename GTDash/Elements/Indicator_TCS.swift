@@ -1,3 +1,10 @@
+//
+//  Indicator_Handbrake.swift
+//  GTDashCore
+//
+//  Bound to the `Handbrake` flag (SimulatorFlags bit 6).
+//
+
 import SwiftUI
 
 public struct Indicator_TCS: View {
@@ -8,21 +15,14 @@ public struct Indicator_TCS: View {
     }
 
     public var body: some View {
-        ZStack {
-            Circle()
-                .fill(GTColor.indicatorBackground)
-            Image(systemName: "car.side.hill.down")
-                .font(.system(size: 16, weight: .bold))
-                .foregroundStyle(Color.white.opacity(isActive ? 1.0 : 0.1))
-        }
-        .frame(width: 34, height: 34)
+        IndicatorBadge(systemImageName: "car.rear.and.tire.marks", isActive: isActive)
     }
 }
 
 #Preview {
-    HStack {
-        Indicator_TCS(isActive: true)
-        Indicator_TCS(isActive: false)
+    HStack(spacing: 12) {
+        Indicator_Handbrake(isActive: true)
+        Indicator_Handbrake(isActive: false)
     }
     .padding()
     .background(Color.black)

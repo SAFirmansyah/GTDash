@@ -3,7 +3,7 @@ import SwiftUI
 public struct Throttle: View {
     public var percentage: Float // 0.0 to 100.0
 
-    public init(percentage: Float = 85.0) {
+    public init(percentage: Float = 100.0) {
         self.percentage = percentage
     }
 

@@ -1,3 +1,10 @@
+//
+//  Indicator_Handbrake.swift
+//  GTDashCore
+//
+//  Bound to the `Handbrake` flag (SimulatorFlags bit 6).
+//
+
 import SwiftUI
 
 public struct Indicator_Handbrake: View {
@@ -8,19 +15,12 @@ public struct Indicator_Handbrake: View {
     }
 
     public var body: some View {
-        ZStack {
-            Circle()
-                .fill(GTColor.indicatorBackground)
-            Image(systemName: "exclamationmark.circle")
-                .font(.system(size: 16, weight: .bold))
-                .foregroundStyle(Color.white.opacity(isActive ? 1.0 : 0.1))
-        }
-        .frame(width: 34, height: 34)
+        IndicatorBadge(systemImageName: "exclamationmark.brakesignal", isActive: isActive)
     }
 }
 
 #Preview {
-    HStack {
+    HStack(spacing: 12) {
         Indicator_Handbrake(isActive: true)
         Indicator_Handbrake(isActive: false)
     }

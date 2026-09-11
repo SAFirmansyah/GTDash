@@ -11,7 +11,7 @@ public struct Position: View {
         VStack(spacing: 2) {
             Text("POS")
                 .font(GTFont.monoTitle(size: 12))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(GTColor.textWhite)
             Text("\(position)")
                 .font(GTFont.monoContent(size: 36))
                 .foregroundStyle(GTColor.textWhite)

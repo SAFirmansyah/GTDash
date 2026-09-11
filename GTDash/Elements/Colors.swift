@@ -28,7 +28,7 @@ public struct GTColor {
     public static func tyreColors(temp: Float) -> (fill: Color, stroke: Color) {
         switch temp {
         case ..<70:
-            return (Color(hex: "2979FF"), Color(hex: "1565C0")) // Cold
+            return (Color(hex: "88C7DC"), Color(hex: "1184E8")) // Cold
         case 70...84:
             return (Color(hex: "00D235"), Color(hex: "036831")) // Optimal Green
         case 85...90:

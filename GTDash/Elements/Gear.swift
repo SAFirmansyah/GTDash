@@ -16,16 +16,17 @@ public struct Gear: View {
     }
 
     public var body: some View {
-        VStack(spacing: -10) {
+        VStack(spacing: -30) {
             Text("GEAR")
                 .font(GTFont.monoTitle(size: 12))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(GTColor.textWhite)
             Text(gearString)
                 .font(GTFont.monoContent(size: 170))
                 .foregroundStyle(GTColor.textWhite)
                 .minimumScaleFactor(0.5)
                 .lineLimit(1)
         }
+        .padding(.bottom, -40)
     }
 }
 

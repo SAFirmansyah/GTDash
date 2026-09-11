@@ -3,68 +3,74 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		52C5EA9C27985F005295AAAF /* GTDashApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A2477330CD7ECD756D284E5 /* GTDashApp.swift */; };
-		650649EFE82F1B384C23F74D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC2DA5848D2EF671E06EFF10 /* ContentView.swift */; };
-		897BB9D7B30D6144E487695F /* SprintMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ED950292AD574160FDDC400 /* SprintMode.swift */; };
-		A96049D4B2A845C402EEFA1C /* Indicator_Handbrake.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F11BBE560B50DDB3452F0EB /* Indicator_Handbrake.swift */; };
-		A6721E8A16172DE38907FE40 /* Indicator_Lights.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DF6A2A2EC13368DEBF989E5 /* Indicator_Lights.swift */; };
-		9E1F2FF293583C821441A6BE /* InGame_Clock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FD46580A255A9A29AB79A19 /* InGame_Clock.swift */; };
-		CB7EFE181EC99B819C52D8E9 /* Gear.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2EB112A0000069521CD80D /* Gear.swift */; };
-		C6BC206F6AAA430DCC83708E /* Typography_Sys.swift in Sources */ = {isa = PBXBuildFile; fileRef = E875530340B036F176010B14 /* Typography_Sys.swift */; };
-		03CBC18E39E1B2EFAB407AE0 /* Current_Lap.swift in Sources */ = {isa = PBXBuildFile; fileRef = A08E98B4EA10260544ACFA9D /* Current_Lap.swift */; };
-		B34F00572202225901B3F64E /* RPM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA23B85B4959CC462A50AEF /* RPM.swift */; };
-		A2676579CA9B6BF57DED6CAE /* Lap_Best.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95721DA3EF432CD5B7643322 /* Lap_Best.swift */; };
-		542FF95FDC80247A2E8798AA /* Race_Laps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DE3ADA8B3E4F70CB2D0F9D3 /* Race_Laps.swift */; };
-		B4E77D4EA663611656BE3C91 /* Tyre_Temp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26B740ED0D6C1BEA6B2584EC /* Tyre_Temp.swift */; };
-		03DD1A7F30F84FC3203DB669 /* Lap_Prev.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F0ACF7D3501CBCF93A12333 /* Lap_Prev.swift */; };
-		6CFAA889C92CE779FD1DEBF3 /* Brake.swift in Sources */ = {isa = PBXBuildFile; fileRef = B75EAFFF7AEA4B6432156B42 /* Brake.swift */; };
-		DC3529C4ED09F98779D50A66 /* Throttle.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF7A744E03C6F40445CDB0C2 /* Throttle.swift */; };
-		D739734FB2B2C88931034E8D /* Fuel_Sys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52633DCC3B8D569E84D72722 /* Fuel_Sys.swift */; };
-		9AE456C9604E797757E7CCCA /* Indicator_TCS.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8807BDDAA0385332691397B8 /* Indicator_TCS.swift */; };
-		CDFE8B21EB3F79B588D1C86D /* Indicator_ASM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0F1C571224FB274129A593 /* Indicator_ASM.swift */; };
 		01F454FC42BB2EFDCEEA34A2 /* Boost.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEBE3C8ABC8F3F0DF899008C /* Boost.swift */; };
-		86038EF9DFA9DEFF3DDC60D0 /* Lap_Delta.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FB3FE2B00C4F1AAE32B6AE9 /* Lap_Delta.swift */; };
 		02D2FF22D88265D48D77B8D9 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = A87A2BAF4C6D95DB0A10276A /* Colors.swift */; };
-		C7876A0874BD3E4DD5E0ECDA /* Speed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 988E4C4D97773DA9CFCC711A /* Speed.swift */; };
-		D8A8C5CB480BA42E9A722D63 /* Shift_LED.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0938F7B6197ABD78DF741FBD /* Shift_LED.swift */; };
-		9317679B0DA9BE2C443C3CDF /* Position.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEF4CF8579B9D07A96A6C150 /* Position.swift */; };
+		03CBC18E39E1B2EFAB407AE0 /* Current_Lap.swift in Sources */ = {isa = PBXBuildFile; fileRef = A08E98B4EA10260544ACFA9D /* Current_Lap.swift */; };
+		03DD1A7F30F84FC3203DB669 /* Lap_Prev.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F0ACF7D3501CBCF93A12333 /* Lap_Prev.swift */; };
 		0A1EB5D65E78D646764917A1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C73000369D2013F154F138BA /* Assets.xcassets */; };
 		0D56A5076EFE2AAC3000B854 /* GTDashCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5E66EBECDA19575E6C012D42 /* GTDashCore */; };
+		52C5EA9C27985F005295AAAF /* GTDashApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A2477330CD7ECD756D284E5 /* GTDashApp.swift */; };
+		542FF95FDC80247A2E8798AA /* Race_Laps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DE3ADA8B3E4F70CB2D0F9D3 /* Race_Laps.swift */; };
+		650649EFE82F1B384C23F74D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC2DA5848D2EF671E06EFF10 /* ContentView.swift */; };
+		6CFAA889C92CE779FD1DEBF3 /* Brake.swift in Sources */ = {isa = PBXBuildFile; fileRef = B75EAFFF7AEA4B6432156B42 /* Brake.swift */; };
+		86038EF9DFA9DEFF3DDC60D0 /* Lap_Delta.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FB3FE2B00C4F1AAE32B6AE9 /* Lap_Delta.swift */; };
+		897BB9D7B30D6144E487695F /* SprintMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ED950292AD574160FDDC400 /* SprintMode.swift */; };
+		9317679B0DA9BE2C443C3CDF /* Position.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEF4CF8579B9D07A96A6C150 /* Position.swift */; };
+		9AE456C9604E797757E7CCCA /* Indicator_TCS.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8807BDDAA0385332691397B8 /* Indicator_TCS.swift */; };
+		9E1F2FF293583C821441A6BE /* InGame_Clock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FD46580A255A9A29AB79A19 /* InGame_Clock.swift */; };
+		A2676579CA9B6BF57DED6CAE /* Lap_Best.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95721DA3EF432CD5B7643322 /* Lap_Best.swift */; };
+		A6721E8A16172DE38907FE40 /* Indicator_Lights.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DF6A2A2EC13368DEBF989E5 /* Indicator_Lights.swift */; };
+		A96049D4B2A845C402EEFA1C /* Indicator_Handbrake.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F11BBE560B50DDB3452F0EB /* Indicator_Handbrake.swift */; };
+		B34F00572202225901B3F64E /* RPM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA23B85B4959CC462A50AEF /* RPM.swift */; };
+		B4E77D4EA663611656BE3C91 /* Tyre_Temp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26B740ED0D6C1BEA6B2584EC /* Tyre_Temp.swift */; };
+		C6BC206F6AAA430DCC83708E /* Typography_Sys.swift in Sources */ = {isa = PBXBuildFile; fileRef = E875530340B036F176010B14 /* Typography_Sys.swift */; };
+		C7876A0874BD3E4DD5E0ECDA /* Speed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 988E4C4D97773DA9CFCC711A /* Speed.swift */; };
+		CB7EFE181EC99B819C52D8E9 /* Gear.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2EB112A0000069521CD80D /* Gear.swift */; };
+		CDFE8B21EB3F79B588D1C86D /* Indicator_ASM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0F1C571224FB274129A593 /* Indicator_ASM.swift */; };
+		D739734FB2B2C88931034E8D /* Fuel_Sys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52633DCC3B8D569E84D72722 /* Fuel_Sys.swift */; };
+		D8A8C5CB480BA42E9A722D63 /* Shift_LED.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0938F7B6197ABD78DF741FBD /* Shift_LED.swift */; };
+		DC3529C4ED09F98779D50A66 /* Throttle.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF7A744E03C6F40445CDB0C2 /* Throttle.swift */; };
+		F10197F430540A1D00206B12 /* IndicatorBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10197F330540A1800206B12 /* IndicatorBadge.swift */; };
+		F10197F63054231A00206B12 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10197F53054230C00206B12 /* SetupView.swift */; };
+		F10197F83054240300206B12 /* SetupViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10197F7305423F700206B12 /* SetupViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0938F7B6197ABD78DF741FBD /* Shift_LED.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shift_LED.swift; sourceTree = "<group>"; };
+		0A2477330CD7ECD756D284E5 /* GTDashApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GTDashApp.swift; sourceTree = "<group>"; };
+		0F11BBE560B50DDB3452F0EB /* Indicator_Handbrake.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Indicator_Handbrake.swift; sourceTree = "<group>"; };
 		151262F7E715CBD43860F557 /* GTDash.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GTDash.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		0A2477330CD7ECD756D284E5 /* GTDashApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GTDashApp.swift"; sourceTree = "<group>"; };
-		CC2DA5848D2EF671E06EFF10 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContentView.swift"; sourceTree = "<group>"; };
-		8ED950292AD574160FDDC400 /* SprintMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SprintMode.swift"; sourceTree = "<group>"; };
-		0F11BBE560B50DDB3452F0EB /* Indicator_Handbrake.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Indicator_Handbrake.swift"; sourceTree = "<group>"; };
-		5DF6A2A2EC13368DEBF989E5 /* Indicator_Lights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Indicator_Lights.swift"; sourceTree = "<group>"; };
-		9FD46580A255A9A29AB79A19 /* InGame_Clock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "InGame_Clock.swift"; sourceTree = "<group>"; };
-		8A2EB112A0000069521CD80D /* Gear.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Gear.swift"; sourceTree = "<group>"; };
-		E875530340B036F176010B14 /* Typography_Sys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Typography_Sys.swift"; sourceTree = "<group>"; };
-		A08E98B4EA10260544ACFA9D /* Current_Lap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Current_Lap.swift"; sourceTree = "<group>"; };
-		4BA23B85B4959CC462A50AEF /* RPM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RPM.swift"; sourceTree = "<group>"; };
-		95721DA3EF432CD5B7643322 /* Lap_Best.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Lap_Best.swift"; sourceTree = "<group>"; };
-		5DE3ADA8B3E4F70CB2D0F9D3 /* Race_Laps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Race_Laps.swift"; sourceTree = "<group>"; };
-		26B740ED0D6C1BEA6B2584EC /* Tyre_Temp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tyre_Temp.swift"; sourceTree = "<group>"; };
-		9F0ACF7D3501CBCF93A12333 /* Lap_Prev.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Lap_Prev.swift"; sourceTree = "<group>"; };
-		B75EAFFF7AEA4B6432156B42 /* Brake.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Brake.swift"; sourceTree = "<group>"; };
-		CF7A744E03C6F40445CDB0C2 /* Throttle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Throttle.swift"; sourceTree = "<group>"; };
-		52633DCC3B8D569E84D72722 /* Fuel_Sys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Fuel_Sys.swift"; sourceTree = "<group>"; };
-		8807BDDAA0385332691397B8 /* Indicator_TCS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Indicator_TCS.swift"; sourceTree = "<group>"; };
-		5E0F1C571224FB274129A593 /* Indicator_ASM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Indicator_ASM.swift"; sourceTree = "<group>"; };
-		BEBE3C8ABC8F3F0DF899008C /* Boost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Boost.swift"; sourceTree = "<group>"; };
-		4FB3FE2B00C4F1AAE32B6AE9 /* Lap_Delta.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Lap_Delta.swift"; sourceTree = "<group>"; };
-		A87A2BAF4C6D95DB0A10276A /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Colors.swift"; sourceTree = "<group>"; };
-		988E4C4D97773DA9CFCC711A /* Speed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Speed.swift"; sourceTree = "<group>"; };
-		0938F7B6197ABD78DF741FBD /* Shift_LED.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Shift_LED.swift"; sourceTree = "<group>"; };
-		BEF4CF8579B9D07A96A6C150 /* Position.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Position.swift"; sourceTree = "<group>"; };
-		DDF36173DF73E9FAF6ADE2CE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		26B740ED0D6C1BEA6B2584EC /* Tyre_Temp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tyre_Temp.swift; sourceTree = "<group>"; };
+		4BA23B85B4959CC462A50AEF /* RPM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RPM.swift; sourceTree = "<group>"; };
+		4FB3FE2B00C4F1AAE32B6AE9 /* Lap_Delta.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lap_Delta.swift; sourceTree = "<group>"; };
+		52633DCC3B8D569E84D72722 /* Fuel_Sys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fuel_Sys.swift; sourceTree = "<group>"; };
+		5DE3ADA8B3E4F70CB2D0F9D3 /* Race_Laps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Race_Laps.swift; sourceTree = "<group>"; };
+		5DF6A2A2EC13368DEBF989E5 /* Indicator_Lights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Indicator_Lights.swift; sourceTree = "<group>"; };
+		5E0F1C571224FB274129A593 /* Indicator_ASM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Indicator_ASM.swift; sourceTree = "<group>"; };
+		8807BDDAA0385332691397B8 /* Indicator_TCS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Indicator_TCS.swift; sourceTree = "<group>"; };
+		8A2EB112A0000069521CD80D /* Gear.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Gear.swift; sourceTree = "<group>"; };
+		8ED950292AD574160FDDC400 /* SprintMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SprintMode.swift; sourceTree = "<group>"; };
+		95721DA3EF432CD5B7643322 /* Lap_Best.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lap_Best.swift; sourceTree = "<group>"; };
+		988E4C4D97773DA9CFCC711A /* Speed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Speed.swift; sourceTree = "<group>"; };
+		9F0ACF7D3501CBCF93A12333 /* Lap_Prev.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lap_Prev.swift; sourceTree = "<group>"; };
+		9FD46580A255A9A29AB79A19 /* InGame_Clock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InGame_Clock.swift; sourceTree = "<group>"; };
+		A08E98B4EA10260544ACFA9D /* Current_Lap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Current_Lap.swift; sourceTree = "<group>"; };
+		A87A2BAF4C6D95DB0A10276A /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
+		B75EAFFF7AEA4B6432156B42 /* Brake.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brake.swift; sourceTree = "<group>"; };
+		BEBE3C8ABC8F3F0DF899008C /* Boost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Boost.swift; sourceTree = "<group>"; };
+		BEF4CF8579B9D07A96A6C150 /* Position.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Position.swift; sourceTree = "<group>"; };
 		C73000369D2013F154F138BA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CC2DA5848D2EF671E06EFF10 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		CF7A744E03C6F40445CDB0C2 /* Throttle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Throttle.swift; sourceTree = "<group>"; };
+		DDF36173DF73E9FAF6ADE2CE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		E875530340B036F176010B14 /* Typography_Sys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography_Sys.swift; sourceTree = "<group>"; };
+		F10197F330540A1800206B12 /* IndicatorBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndicatorBadge.swift; sourceTree = "<group>"; };
+		F10197F53054230C00206B12 /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
+		F10197F7305423F700206B12 /* SetupViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -79,31 +85,17 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		5C999E731352905727541C3C = {
+		0B881B063C6C7200EEF40A0A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				D4BAA6CF3F4204D0B19A1276 /* GTDash */,
-				6D159F361021D92BC3E10E55 /* Products */,
-				0B881B063C6C7200EEF40A0A /* Frameworks */,
 			);
-			sourceTree = "<group>";
-		};
-		D4BAA6CF3F4204D0B19A1276 /* GTDash */ = {
-			isa = PBXGroup;
-			children = (
-				21311E1BE7C35189E110BEB5 /* Elements */,
-				CE7B7F98835D363179562F7E /* Screens */,
-				0A2477330CD7ECD756D284E5 /* GTDashApp.swift */,
-				CC2DA5848D2EF671E06EFF10 /* ContentView.swift */,
-				DDF36173DF73E9FAF6ADE2CE /* Info.plist */,
-				C73000369D2013F154F138BA /* Assets.xcassets */,
-			);
-			path = GTDash;
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		21311E1BE7C35189E110BEB5 /* Elements */ = {
 			isa = PBXGroup;
 			children = (
+				F10197F330540A1800206B12 /* IndicatorBadge.swift */,
 				0F11BBE560B50DDB3452F0EB /* Indicator_Handbrake.swift */,
 				5DF6A2A2EC13368DEBF989E5 /* Indicator_Lights.swift */,
 				9FD46580A255A9A29AB79A19 /* InGame_Clock.swift */,
@@ -113,6 +105,7 @@
 				4BA23B85B4959CC462A50AEF /* RPM.swift */,
 				95721DA3EF432CD5B7643322 /* Lap_Best.swift */,
 				5DE3ADA8B3E4F70CB2D0F9D3 /* Race_Laps.swift */,
+				988E4C4D97773DA9CFCC711A /* Speed.swift */,
 				26B740ED0D6C1BEA6B2584EC /* Tyre_Temp.swift */,
 				9F0ACF7D3501CBCF93A12333 /* Lap_Prev.swift */,
 				B75EAFFF7AEA4B6432156B42 /* Brake.swift */,
@@ -123,19 +116,19 @@
 				BEBE3C8ABC8F3F0DF899008C /* Boost.swift */,
 				4FB3FE2B00C4F1AAE32B6AE9 /* Lap_Delta.swift */,
 				A87A2BAF4C6D95DB0A10276A /* Colors.swift */,
-				988E4C4D97773DA9CFCC711A /* Speed.swift */,
 				0938F7B6197ABD78DF741FBD /* Shift_LED.swift */,
 				BEF4CF8579B9D07A96A6C150 /* Position.swift */,
 			);
 			path = Elements;
 			sourceTree = "<group>";
 		};
-		CE7B7F98835D363179562F7E /* Screens */ = {
+		5C999E731352905727541C3C = {
 			isa = PBXGroup;
 			children = (
-				8ED950292AD574160FDDC400 /* SprintMode.swift */,
+				D4BAA6CF3F4204D0B19A1276 /* GTDash */,
+				6D159F361021D92BC3E10E55 /* Products */,
+				0B881B063C6C7200EEF40A0A /* Frameworks */,
 			);
-			path = Screens;
 			sourceTree = "<group>";
 		};
 		6D159F361021D92BC3E10E55 /* Products */ = {
@@ -146,11 +139,27 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		0B881B063C6C7200EEF40A0A /* Frameworks */ = {
+		CE7B7F98835D363179562F7E /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				F10197F53054230C00206B12 /* SetupView.swift */,
+				8ED950292AD574160FDDC400 /* SprintMode.swift */,
 			);
-			name = Frameworks;
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		D4BAA6CF3F4204D0B19A1276 /* GTDash */ = {
+			isa = PBXGroup;
+			children = (
+				F10197F7305423F700206B12 /* SetupViewModel.swift */,
+				21311E1BE7C35189E110BEB5 /* Elements */,
+				CE7B7F98835D363179562F7E /* Screens */,
+				0A2477330CD7ECD756D284E5 /* GTDashApp.swift */,
+				CC2DA5848D2EF671E06EFF10 /* ContentView.swift */,
+				DDF36173DF73E9FAF6ADE2CE /* Info.plist */,
+				C73000369D2013F154F138BA /* Assets.xcassets */,
+			);
+			path = GTDash;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -201,7 +210,7 @@
 			);
 			mainGroup = 5C999E731352905727541C3C;
 			packageReferences = (
-				24DAB310AE1A185C507C9E79 /* XCLocalSwiftPackageReference "GTDashCore" */,
+				24DAB310AE1A185C507C9E79 /* XCLocalSwiftPackageReference "Packages/GTDashCore" */,
 			);
 			productRefGroup = 6D159F361021D92BC3E10E55 /* Products */;
 			projectDirPath = "";
@@ -232,6 +241,8 @@
 				650649EFE82F1B384C23F74D /* ContentView.swift in Sources */,
 				897BB9D7B30D6144E487695F /* SprintMode.swift in Sources */,
 				A96049D4B2A845C402EEFA1C /* Indicator_Handbrake.swift in Sources */,
+				F10197F83054240300206B12 /* SetupViewModel.swift in Sources */,
+				F10197F63054231A00206B12 /* SetupView.swift in Sources */,
 				A6721E8A16172DE38907FE40 /* Indicator_Lights.swift in Sources */,
 				9E1F2FF293583C821441A6BE /* InGame_Clock.swift in Sources */,
 				CB7EFE181EC99B819C52D8E9 /* Gear.swift in Sources */,
@@ -249,6 +260,7 @@
 				CDFE8B21EB3F79B588D1C86D /* Indicator_ASM.swift in Sources */,
 				01F454FC42BB2EFDCEEA34A2 /* Boost.swift in Sources */,
 				86038EF9DFA9DEFF3DDC60D0 /* Lap_Delta.swift in Sources */,
+				F10197F430540A1D00206B12 /* IndicatorBadge.swift in Sources */,
 				02D2FF22D88265D48D77B8D9 /* Colors.swift in Sources */,
 				C7876A0874BD3E4DD5E0ECDA /* Speed.swift in Sources */,
 				D8A8C5CB480BA42E9A722D63 /* Shift_LED.swift in Sources */,
@@ -259,6 +271,62 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
+		6C3BD29BACD43619C95BBDDA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 37NX3CL5P5;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GTDash/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.safirmansyah.GTDash;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7EF40E66A1F8D4C16434023E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 37NX3CL5P5;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GTDash/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.safirmansyah.GTDash;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		8E912CB112CF4852129396DF /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -332,60 +400,6 @@
 			};
 			name = Release;
 		};
-		6C3BD29BACD43619C95BBDDA /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = GTDash/Info.plist;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.safirmansyah.GTDash;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		7EF40E66A1F8D4C16434023E /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = GTDash/Info.plist;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.safirmansyah.GTDash;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -410,7 +424,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		24DAB310AE1A185C507C9E79 /* XCLocalSwiftPackageReference "GTDashCore" */ = {
+		24DAB310AE1A185C507C9E79 /* XCLocalSwiftPackageReference "Packages/GTDashCore" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/GTDashCore;
 		};
@@ -419,7 +433,7 @@
 /* Begin XCSwiftPackageProductDependency section */
 		5E66EBECDA19575E6C012D42 /* GTDashCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 24DAB310AE1A185C507C9E79 /* XCLocalSwiftPackageReference "GTDashCore" */;
+			package = 24DAB310AE1A185C507C9E79 /* XCLocalSwiftPackageReference "Packages/GTDashCore" */;
 			productName = GTDashCore;
 		};
 /* End XCSwiftPackageProductDependency section */
