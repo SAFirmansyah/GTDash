@@ -20,10 +20,10 @@
 	<string>GTDash requires access to read your heart rate data.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>GTDash requires access to update heart rate metrics.</string>
-	<key>NSLocalNetworkUsageDescription</key>
-	<string>GTDash requires local network access to communicate with Gran Turismo 7 telemetry on your PlayStation 5.</string>
 	<key>UIStatusBarHidden</key>
 	<true/>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>GTDash requires access to local network to find nearby PS5.</string>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationLandscapeLeft</string>

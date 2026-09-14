@@ -33,7 +33,7 @@ public struct SprintMode: View {
 
     private var throttlePct: Float { frame?.throttlePercentage ?? 85.0 }
     private var brakePct: Float { frame?.brakePercentage ?? 0.0 }
-    private var boostPct: Float { 60.0 } // Boost positive range
+    private var boostPct: Float { frame?.boostPercentage ?? 0.0 } // Boost positive range
 
     private var gear: Int { frame?.currentGear ?? 5 }
     private var speedKmh: Float { frame?.speedKmh ?? 242.8 }

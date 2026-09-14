@@ -2,19 +2,16 @@
 //  SetupViewModel.swift
 //  GTDash
 //
-//  Created by Satria Adi Firmansyah on 11/09/26.
-//
-//  Backs the Pre-Race Setup & Connection screen (spec §2.4).
-//  Owns the connection state machine and (for now) a stubbed connection test.
-//  Swap `testConnection()` / `connectAndLaunch()` to call your real
-//  GT7NetworkReceiver once the Salsa20/UDP layer is wired up — nothing in
-//  the View needs to change when you do.
+//  Backs SetupView.swift (spec §2.4). Wired to the real GT7NetworkReceiver.
 //
 
 import Foundation
 import SwiftUI
+import GTDashCore
 
-/// Mirrors the state machine defined in spec §2.4.
+/// UI-facing connection state. Distinct from GT7ConnectionState because the UI
+/// needs to distinguish "Test Connection" from "Connect & Launch" even though
+/// the receiver reports both as `.testing` — see `isLaunchIntent` below.
 enum ConnectionState: Equatable {
     case idle
     case discovering
@@ -23,7 +20,6 @@ enum ConnectionState: Equatable {
     case failed(reason: String)
     case connectingLive
 
-    /// Persistent status text shown in the UI at all times.
     var statusText: String {
         switch self {
         case .idle:               return "Not Connected"
@@ -55,70 +51,90 @@ enum ConnectionState: Equatable {
 @MainActor
 final class SetupViewModel: ObservableObject {
 
-    /// Persists the last successfully-used address across launches (spec §2.4 persistence requirement).
     @AppStorage("lastKnownServerAddress") var serverAddress: String = ""
 
     @Published var state: ConnectionState = .idle
 
-    /// Set true once a Test Connection succeeds, to gate the "Connect & Launch" button.
     var canLaunch: Bool {
         if case .connected = state { return true }
         return false
     }
 
-    // MARK: - Actions
+    private let receiver = GT7NetworkReceiver()
+    /// True while a Connect & Launch is in flight, so a `.testing` state from the
+    /// receiver can be shown as "Connecting…" instead of "Testing…".
+    private var isLaunchIntent = false
 
-    /// Broadcast-based auto-discovery (spec §2.2). Only works on the same subnet —
-    /// see §2.4's cross-subnet table. Stubbed for now.
-    func autoDiscover() async {
-        guard !serverAddress.isEmpty || true else { return }
-        state = .discovering
+    init() {
+        receiver.onStateChanged = { [weak self] netState in
+            guard let self = self else { return }
+            self.state = self.mapState(netState)
+        }
+        receiver.onAddressDiscovered = { [weak self] address in
+            self?.serverAddress = address
+        }
         do {
-            // TODO: replace with real UDP broadcast discovery (255.255.255.255) once built.
-            try await Task.sleep(nanoseconds: 1_500_000_000)
-            // Simulated: pretend nothing responded within the ~5s discovery window.
-            state = .failed(reason: "No PS5 found on this network")
+            try receiver.startListening()
         } catch {
-            state = .failed(reason: "Discovery cancelled")
+            state = .failed(reason: "Could not open local listener")
         }
     }
 
-    /// Sends a single heartbeat and waits for a valid decrypted reply (magic number check, §2.3),
-    /// without committing to the full session. Stubbed — swap the body for a real
-    /// GT7NetworkReceiver.sendHeartbeat(to:) call when the network layer exists.
+    // MARK: - Actions
+
+    /// Marked `async` to match the existing `Task { await viewModel.autoDiscover() }`
+    /// call site in SetupView — the receiver call itself is fire-and-forget, with the
+    /// result arriving later via `onStateChanged`/`onAddressDiscovered`.
+    func autoDiscover() async {
+        isLaunchIntent = false
+        receiver.autoDiscover()
+    }
+
+    /// Sends a single heartbeat and waits for a reply, without starting a
+    /// persistent session (startPersistentSession: false).
     func testConnection() async {
         guard !serverAddress.trimmingCharacters(in: .whitespaces).isEmpty else {
             state = .failed(reason: "Enter a server address")
             return
         }
-
-        state = .testing
-        let start = Date()
-
-        do {
-            // TODO: replace with a real heartbeat send/receive against `serverAddress`.
-            // Simulated latency + success so the rest of the app is testable now.
-            try await Task.sleep(nanoseconds: 400_000_000)
-            let latency = Int(Date().timeIntervalSince(start) * 1000)
-            state = .connected(latencyMs: latency)
-        } catch {
-            state = .failed(reason: "Timeout")
-        }
+        isLaunchIntent = false
+        receiver.connect(to: serverAddress, heartbeatType: "C", startPersistentSession: false)
     }
 
-    /// Commits to the full heartbeat lifecycle and should transition to the dashboard on success.
-    /// Returns true if the caller should navigate to the dashboard.
+    /// Commits to the full heartbeat lifecycle. Returns true once connected, so the
+    /// caller can navigate to the dashboard.
     func connectAndLaunch() async -> Bool {
-        state = .connectingLive
-        do {
-            // TODO: replace with the real persistent heartbeat scheduler (§2.1) start-up.
-            try await Task.sleep(nanoseconds: 300_000_000)
-            let latency = Int.random(in: 5...20)
-            state = .connected(latencyMs: latency)
-            return true
-        } catch {
-            state = .failed(reason: "Could not establish session")
+        guard !serverAddress.trimmingCharacters(in: .whitespaces).isEmpty else {
+            state = .failed(reason: "Enter a server address")
             return false
+        }
+
+        isLaunchIntent = true
+        receiver.connect(to: serverAddress, heartbeatType: "C", startPersistentSession: true)
+
+        // Wait for the receiver to resolve to .connected or .failed.
+        for _ in 0..<170 { // ~17s ceiling, just past the receiver's own 16s timeout
+            if case .connected = state { return true }
+            if case .failed = state { return false }
+            try? await Task.sleep(nanoseconds: 100_000_000)
+        }
+        return false
+    }
+
+    // MARK: - State Mapping
+
+    private func mapState(_ netState: GT7ConnectionState) -> ConnectionState {
+        switch netState {
+        case .idle:
+            return .idle
+        case .discovering:
+            return .discovering
+        case .testing:
+            return isLaunchIntent ? .connectingLive : .testing
+        case .connected(let roundTripMs):
+            return .connected(latencyMs: roundTripMs)
+        case .failed(let reason):
+            return .failed(reason: reason)
         }
     }
 }
