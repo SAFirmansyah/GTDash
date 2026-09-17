@@ -20,20 +20,20 @@
 	<string>GTDash requires access to read your heart rate data.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>GTDash requires access to update heart rate metrics.</string>
-	<key>UIStatusBarHidden</key>
-	<true/>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>GTDash requires access to local network to find nearby PS5.</string>
-	<key>UISupportedInterfaceOrientations</key>
-	<array>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
-	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIImageName</key>
 		<string></string>
 	</dict>
+	<key>UIStatusBarHidden</key>
+	<true/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
 		<string>UIInterfaceOrientationLandscapeLeft</string>

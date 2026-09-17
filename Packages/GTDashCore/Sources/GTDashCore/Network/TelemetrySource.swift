@@ -1,5 +1,16 @@
 import Foundation
 
+/// Snapshot container pairing a telemetry frame with operational context (e.g. gap delta).
+public struct TelemetrySnapshot {
+    public let frame: TelemetryFrame
+    public let gapToBest: Float?
+
+    public init(frame: TelemetryFrame, gapToBest: Float? = nil) {
+        self.frame = frame
+        self.gapToBest = gapToBest
+    }
+}
+
 /// Pluggable telemetry data source abstraction (§2.1 Demo Mode Spec).
 /// Allows switching between live PS5 UDP network streaming (`LiveTelemetrySource`)
 /// and dynamic offline synthetic telemetry generation (`MockTelemetrySource`).

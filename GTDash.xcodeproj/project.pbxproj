@@ -37,6 +37,31 @@
 		F10197F430540A1D00206B12 /* IndicatorBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10197F330540A1800206B12 /* IndicatorBadge.swift */; };
 		F10197F63054231A00206B12 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10197F53054230C00206B12 /* SetupView.swift */; };
 		F10197F83054240300206B12 /* SetupViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10197F7305423F700206B12 /* SetupViewModel.swift */; };
+		F175EC67305B6CFA007C8AB3 /* DemoMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = F175EC66305B6CFA007C8AB3 /* DemoMode.swift */; };
+		F175EC74305B7998007C8AB3 /* MLXLLM in Frameworks */ = {isa = PBXBuildFile; productRef = F175EC73305B7998007C8AB3 /* MLXLLM */; };
+		F175EC76305B7998007C8AB3 /* MLXLMCommon in Frameworks */ = {isa = PBXBuildFile; productRef = F175EC75305B7998007C8AB3 /* MLXLMCommon */; };
+		F175EC8F305B8C45007C8AB3 /* config.json in Resources */ = {isa = PBXBuildFile; fileRef = F175EC79305B8C45007C8AB3 /* config.json */; };
+		F175EC90305B8C45007C8AB3 /* tokenizer.json in Resources */ = {isa = PBXBuildFile; fileRef = F175EC80305B8C45007C8AB3 /* tokenizer.json */; };
+		F175EC91305B8C45007C8AB3 /* model.safetensors in Resources */ = {isa = PBXBuildFile; fileRef = F175EC89305B8C45007C8AB3 /* model.safetensors */; };
+		F175EC92305B8C45007C8AB3 /* config.json in Resources */ = {isa = PBXBuildFile; fileRef = F175EC85305B8C45007C8AB3 /* config.json */; };
+		F175EC93305B8C45007C8AB3 /* added_tokens.json in Resources */ = {isa = PBXBuildFile; fileRef = F175EC77305B8C45007C8AB3 /* added_tokens.json */; };
+		F175EC94305B8C45007C8AB3 /* special_tokens_map.json in Resources */ = {isa = PBXBuildFile; fileRef = F175EC7F305B8C45007C8AB3 /* special_tokens_map.json */; };
+		F175EC95305B8C45007C8AB3 /* model.safetensors.index.json in Resources */ = {isa = PBXBuildFile; fileRef = F175EC7D305B8C45007C8AB3 /* model.safetensors.index.json */; };
+		F175EC96305B8C45007C8AB3 /* vocab.json in Resources */ = {isa = PBXBuildFile; fileRef = F175EC8D305B8C45007C8AB3 /* vocab.json */; };
+		F175EC97305B8C45007C8AB3 /* tokenizer.json in Resources */ = {isa = PBXBuildFile; fileRef = F175EC8B305B8C45007C8AB3 /* tokenizer.json */; };
+		F175EC98305B8C45007C8AB3 /* model.safetensors.index.json in Resources */ = {isa = PBXBuildFile; fileRef = F175EC8A305B8C45007C8AB3 /* model.safetensors.index.json */; };
+		F175EC99305B8C45007C8AB3 /* export_metadata.json in Resources */ = {isa = PBXBuildFile; fileRef = F175EC86305B8C45007C8AB3 /* export_metadata.json */; };
+		F175EC9A305B8C45007C8AB3 /* tokenizer_config.json in Resources */ = {isa = PBXBuildFile; fileRef = F175EC81305B8C45007C8AB3 /* tokenizer_config.json */; };
+		F175EC9B305B8C45007C8AB3 /* merges.txt in Resources */ = {isa = PBXBuildFile; fileRef = F175EC7B305B8C45007C8AB3 /* merges.txt */; };
+		F175EC9C305B8C45007C8AB3 /* generation_config.json in Resources */ = {isa = PBXBuildFile; fileRef = F175EC7A305B8C45007C8AB3 /* generation_config.json */; };
+		F175EC9D305B8C45007C8AB3 /* generation_config.json in Resources */ = {isa = PBXBuildFile; fileRef = F175EC87305B8C45007C8AB3 /* generation_config.json */; };
+		F175EC9E305B8C45007C8AB3 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = F175EC7E305B8C45007C8AB3 /* README.md */; };
+		F175EC9F305B8C45007C8AB3 /* merges.txt in Resources */ = {isa = PBXBuildFile; fileRef = F175EC88305B8C45007C8AB3 /* merges.txt */; };
+		F175ECA0305B8C45007C8AB3 /* chat_template.jinja in Resources */ = {isa = PBXBuildFile; fileRef = F175EC78305B8C45007C8AB3 /* chat_template.jinja */; };
+		F175ECA1305B8C45007C8AB3 /* model.safetensors in Resources */ = {isa = PBXBuildFile; fileRef = F175EC7C305B8C45007C8AB3 /* model.safetensors */; };
+		F175ECA2305B8C45007C8AB3 /* tokenizer_config.json in Resources */ = {isa = PBXBuildFile; fileRef = F175EC8C305B8C45007C8AB3 /* tokenizer_config.json */; };
+		F175ECA3305B8C45007C8AB3 /* chat_template.jinja in Resources */ = {isa = PBXBuildFile; fileRef = F175EC84305B8C45007C8AB3 /* chat_template.jinja */; };
+		F175ECA4305B8C45007C8AB3 /* vocab.json in Resources */ = {isa = PBXBuildFile; fileRef = F175EC82305B8C45007C8AB3 /* vocab.json */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -71,6 +96,29 @@
 		F10197F330540A1800206B12 /* IndicatorBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndicatorBadge.swift; sourceTree = "<group>"; };
 		F10197F53054230C00206B12 /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
 		F10197F7305423F700206B12 /* SetupViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupViewModel.swift; sourceTree = "<group>"; };
+		F175EC66305B6CFA007C8AB3 /* DemoMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoMode.swift; sourceTree = "<group>"; };
+		F175EC77305B8C45007C8AB3 /* added_tokens.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = added_tokens.json; sourceTree = "<group>"; };
+		F175EC78305B8C45007C8AB3 /* chat_template.jinja */ = {isa = PBXFileReference; lastKnownFileType = text; path = chat_template.jinja; sourceTree = "<group>"; };
+		F175EC79305B8C45007C8AB3 /* config.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = config.json; sourceTree = "<group>"; };
+		F175EC7A305B8C45007C8AB3 /* generation_config.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = generation_config.json; sourceTree = "<group>"; };
+		F175EC7B305B8C45007C8AB3 /* merges.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = merges.txt; sourceTree = "<group>"; };
+		F175EC7C305B8C45007C8AB3 /* model.safetensors */ = {isa = PBXFileReference; lastKnownFileType = file; path = model.safetensors; sourceTree = "<group>"; };
+		F175EC7D305B8C45007C8AB3 /* model.safetensors.index.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = model.safetensors.index.json; sourceTree = "<group>"; };
+		F175EC7E305B8C45007C8AB3 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		F175EC7F305B8C45007C8AB3 /* special_tokens_map.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = special_tokens_map.json; sourceTree = "<group>"; };
+		F175EC80305B8C45007C8AB3 /* tokenizer.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = tokenizer.json; sourceTree = "<group>"; };
+		F175EC81305B8C45007C8AB3 /* tokenizer_config.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = tokenizer_config.json; sourceTree = "<group>"; };
+		F175EC82305B8C45007C8AB3 /* vocab.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = vocab.json; sourceTree = "<group>"; };
+		F175EC84305B8C45007C8AB3 /* chat_template.jinja */ = {isa = PBXFileReference; lastKnownFileType = text; path = chat_template.jinja; sourceTree = "<group>"; };
+		F175EC85305B8C45007C8AB3 /* config.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = config.json; sourceTree = "<group>"; };
+		F175EC86305B8C45007C8AB3 /* export_metadata.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = export_metadata.json; sourceTree = "<group>"; };
+		F175EC87305B8C45007C8AB3 /* generation_config.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = generation_config.json; sourceTree = "<group>"; };
+		F175EC88305B8C45007C8AB3 /* merges.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = merges.txt; sourceTree = "<group>"; };
+		F175EC89305B8C45007C8AB3 /* model.safetensors */ = {isa = PBXFileReference; lastKnownFileType = file; path = model.safetensors; sourceTree = "<group>"; };
+		F175EC8A305B8C45007C8AB3 /* model.safetensors.index.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = model.safetensors.index.json; sourceTree = "<group>"; };
+		F175EC8B305B8C45007C8AB3 /* tokenizer.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = tokenizer.json; sourceTree = "<group>"; };
+		F175EC8C305B8C45007C8AB3 /* tokenizer_config.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = tokenizer_config.json; sourceTree = "<group>"; };
+		F175EC8D305B8C45007C8AB3 /* vocab.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = vocab.json; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -78,6 +126,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F175EC74305B7998007C8AB3 /* MLXLLM in Frameworks */,
+				F175EC76305B7998007C8AB3 /* MLXLMCommon in Frameworks */,
 				0D56A5076EFE2AAC3000B854 /* GTDashCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -125,6 +175,7 @@
 		5C999E731352905727541C3C = {
 			isa = PBXGroup;
 			children = (
+				F175EC8E305B8C45007C8AB3 /* Model */,
 				D4BAA6CF3F4204D0B19A1276 /* GTDash */,
 				6D159F361021D92BC3E10E55 /* Products */,
 				0B881B063C6C7200EEF40A0A /* Frameworks */,
@@ -142,6 +193,7 @@
 		CE7B7F98835D363179562F7E /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				F175EC66305B6CFA007C8AB3 /* DemoMode.swift */,
 				F10197F53054230C00206B12 /* SetupView.swift */,
 				8ED950292AD574160FDDC400 /* SprintMode.swift */,
 			);
@@ -162,6 +214,43 @@
 			path = GTDash;
 			sourceTree = "<group>";
 		};
+		F175EC83305B8C45007C8AB3 /* mlx_model */ = {
+			isa = PBXGroup;
+			children = (
+				F175EC77305B8C45007C8AB3 /* added_tokens.json */,
+				F175EC78305B8C45007C8AB3 /* chat_template.jinja */,
+				F175EC79305B8C45007C8AB3 /* config.json */,
+				F175EC7A305B8C45007C8AB3 /* generation_config.json */,
+				F175EC7B305B8C45007C8AB3 /* merges.txt */,
+				F175EC7C305B8C45007C8AB3 /* model.safetensors */,
+				F175EC7D305B8C45007C8AB3 /* model.safetensors.index.json */,
+				F175EC7E305B8C45007C8AB3 /* README.md */,
+				F175EC7F305B8C45007C8AB3 /* special_tokens_map.json */,
+				F175EC80305B8C45007C8AB3 /* tokenizer.json */,
+				F175EC81305B8C45007C8AB3 /* tokenizer_config.json */,
+				F175EC82305B8C45007C8AB3 /* vocab.json */,
+			);
+			path = mlx_model;
+			sourceTree = "<group>";
+		};
+		F175EC8E305B8C45007C8AB3 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				F175EC83305B8C45007C8AB3 /* mlx_model */,
+				F175EC84305B8C45007C8AB3 /* chat_template.jinja */,
+				F175EC85305B8C45007C8AB3 /* config.json */,
+				F175EC86305B8C45007C8AB3 /* export_metadata.json */,
+				F175EC87305B8C45007C8AB3 /* generation_config.json */,
+				F175EC88305B8C45007C8AB3 /* merges.txt */,
+				F175EC89305B8C45007C8AB3 /* model.safetensors */,
+				F175EC8A305B8C45007C8AB3 /* model.safetensors.index.json */,
+				F175EC8B305B8C45007C8AB3 /* tokenizer.json */,
+				F175EC8C305B8C45007C8AB3 /* tokenizer_config.json */,
+				F175EC8D305B8C45007C8AB3 /* vocab.json */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -180,6 +269,8 @@
 			name = GTDash;
 			packageProductDependencies = (
 				5E66EBECDA19575E6C012D42 /* GTDashCore */,
+				F175EC73305B7998007C8AB3 /* MLXLLM */,
+				F175EC75305B7998007C8AB3 /* MLXLMCommon */,
 			);
 			productName = GTDash;
 			productReference = 151262F7E715CBD43860F557 /* GTDash.app */;
@@ -211,6 +302,7 @@
 			mainGroup = 5C999E731352905727541C3C;
 			packageReferences = (
 				24DAB310AE1A185C507C9E79 /* XCLocalSwiftPackageReference "Packages/GTDashCore" */,
+				F175EC72305B7998007C8AB3 /* XCRemoteSwiftPackageReference "mlx-swift-examples" */,
 			);
 			productRefGroup = 6D159F361021D92BC3E10E55 /* Products */;
 			projectDirPath = "";
@@ -226,6 +318,28 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F175EC8F305B8C45007C8AB3 /* config.json in Resources */,
+				F175EC90305B8C45007C8AB3 /* tokenizer.json in Resources */,
+				F175EC91305B8C45007C8AB3 /* model.safetensors in Resources */,
+				F175EC92305B8C45007C8AB3 /* config.json in Resources */,
+				F175EC93305B8C45007C8AB3 /* added_tokens.json in Resources */,
+				F175EC94305B8C45007C8AB3 /* special_tokens_map.json in Resources */,
+				F175EC95305B8C45007C8AB3 /* model.safetensors.index.json in Resources */,
+				F175EC96305B8C45007C8AB3 /* vocab.json in Resources */,
+				F175EC97305B8C45007C8AB3 /* tokenizer.json in Resources */,
+				F175EC98305B8C45007C8AB3 /* model.safetensors.index.json in Resources */,
+				F175EC99305B8C45007C8AB3 /* export_metadata.json in Resources */,
+				F175EC9A305B8C45007C8AB3 /* tokenizer_config.json in Resources */,
+				F175EC9B305B8C45007C8AB3 /* merges.txt in Resources */,
+				F175EC9C305B8C45007C8AB3 /* generation_config.json in Resources */,
+				F175EC9D305B8C45007C8AB3 /* generation_config.json in Resources */,
+				F175EC9E305B8C45007C8AB3 /* README.md in Resources */,
+				F175EC9F305B8C45007C8AB3 /* merges.txt in Resources */,
+				F175ECA0305B8C45007C8AB3 /* chat_template.jinja in Resources */,
+				F175ECA1305B8C45007C8AB3 /* model.safetensors in Resources */,
+				F175ECA2305B8C45007C8AB3 /* tokenizer_config.json in Resources */,
+				F175ECA3305B8C45007C8AB3 /* chat_template.jinja in Resources */,
+				F175ECA4305B8C45007C8AB3 /* vocab.json in Resources */,
 				0A1EB5D65E78D646764917A1 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -246,6 +360,7 @@
 				A6721E8A16172DE38907FE40 /* Indicator_Lights.swift in Sources */,
 				9E1F2FF293583C821441A6BE /* InGame_Clock.swift in Sources */,
 				CB7EFE181EC99B819C52D8E9 /* Gear.swift in Sources */,
+				F175EC67305B6CFA007C8AB3 /* DemoMode.swift in Sources */,
 				C6BC206F6AAA430DCC83708E /* Typography_Sys.swift in Sources */,
 				03CBC18E39E1B2EFAB407AE0 /* Current_Lap.swift in Sources */,
 				B34F00572202225901B3F64E /* RPM.swift in Sources */,
@@ -430,11 +545,32 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		F175EC72305B7998007C8AB3 /* XCRemoteSwiftPackageReference "mlx-swift-examples" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ml-explore/mlx-swift-examples";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.29.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		5E66EBECDA19575E6C012D42 /* GTDashCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 24DAB310AE1A185C507C9E79 /* XCLocalSwiftPackageReference "Packages/GTDashCore" */;
 			productName = GTDashCore;
+		};
+		F175EC73305B7998007C8AB3 /* MLXLLM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F175EC72305B7998007C8AB3 /* XCRemoteSwiftPackageReference "mlx-swift-examples" */;
+			productName = MLXLLM;
+		};
+		F175EC75305B7998007C8AB3 /* MLXLMCommon */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F175EC72305B7998007C8AB3 /* XCRemoteSwiftPackageReference "mlx-swift-examples" */;
+			productName = MLXLMCommon;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

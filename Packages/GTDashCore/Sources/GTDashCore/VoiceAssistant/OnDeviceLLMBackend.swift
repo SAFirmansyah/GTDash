@@ -1,29 +1,39 @@
 import Foundation
+import MLXLLM
+import MLXLMCommon
 
-/// On-device LLM implementation connecting to fine-tuned model / local inference backend (§3.3 & §3.4).
-@available(iOS 17.0, macOS 12.0, watchOS 8.0, *)
+/// On-device LLM implementation using in-process MLX Swift inference (§3.3 & §3.4).
+///
+/// Runs entirely on-device — no localhost server, no network call. The earlier
+/// HTTP-based version only worked in Simulator (talking to a Mac-side
+/// `mlx_lm.server` process); nothing like that exists on a real iPhone, so that
+/// path would have silently fallen back to the stub on every real-device request.
+@available(iOS 17.0, macOS 14.0, watchOS 10.0, *)
 public actor OnDeviceLLMBackend: VoiceAssistantBackend {
 
-    public enum EngineConfig: Sendable {
-        /// Local REST endpoint (e.g., MLX-LM server at http://127.0.0.1:8080/v1/chat/completions)
-        case endpoint(url: URL, modelName: String)
-        /// Direct local model file path on disk
-        case localModelFile(path: String)
+    /// Where the fine-tuned, MLX-converted model comes from.
+    public enum ModelSource: Sendable {
+        /// A model folder bundled directly into the app (Bundle.main).
+        case bundled(resourceName: String)
+        /// A model folder at an explicit file URL — e.g. downloaded post-install
+        /// into the Documents directory, if the model turns out too large to bundle.
+        case fileURL(URL)
     }
 
-    private let config: EngineConfig
+    private let modelSource: ModelSource
     private let fallbackBackend = StubVoiceAssistantBackend()
-    private var isLoaded = false
 
-    /// System prompts verbatim matching fine-tuning training (§3.3).
+    /// Loaded lazily on first use, not at init — a driver who never taps the mic
+    /// should never pay the model's load-time/memory cost. `nil` until loaded.
+    private var modelContainer: ModelContainer?
+
+    /// System prompts verbatim matching fine-tuning training (§3.3). Must stay
+    /// byte-for-byte identical to what the model was actually trained on.
     public static let reactiveSystemPrompt = "You are a concise GT7 race engineer. Answer the driver in one short, natural sentence grounded strictly in telemetry."
     public static let proactiveSystemPrompt = "You are a concise GT7 race engineer. Provide a brief one-sentence tactical radio update."
 
-    public init(config: EngineConfig = .endpoint(
-        url: URL(string: "http://127.0.0.1:8080/v1/chat/completions")!,
-        modelName: "mlx_model"
-    )) {
-        self.config = config
+    public init(modelSource: ModelSource = .bundled(resourceName: "race-engineer-qwen3-merged")) {
+        self.modelSource = modelSource
     }
 
     /// Primary reactive Q&A pipeline (§3.3 & §3.4).
@@ -53,59 +63,61 @@ public actor OnDeviceLLMBackend: VoiceAssistantBackend {
         return rawReply.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    // MARK: - Inference Engine
+    // MARK: - In-Process MLX Inference
+
+        /// Resolves and loads the model container on first use, then reuses it for
+        /// every subsequent call — this is the expensive part, done exactly once.
+        private func ensureLoaded() async throws -> ModelContainer {
+            if let existing = modelContainer {
+                return existing
+            }
+
+            let modelURL: URL
+            switch modelSource {
+            case .bundled(let resourceName):
+                // Look for the folder in the main app bundle
+                guard let url = Bundle.main.url(forResource: resourceName, withExtension: nil) else {
+                    throw OnDeviceLLMError.modelNotFound(resourceName)
+                }
+                modelURL = url
+            case .fileURL(let url):
+                modelURL = url
+            }
+
+            // 1. Wrap the local URL into a ModelConfiguration
+            let configuration = ModelConfiguration(directory: modelURL)
+            
+            // 2. Pass the configuration to the factory
+            let container = try await LLMModelFactory.shared.loadContainer(configuration: configuration)
+            
+            self.modelContainer = container
+            return container
+        }
 
     private func generateInference(prompt: String, systemPrompt: String) async -> String? {
-        switch config {
-        case .endpoint(let url, let modelName):
-            return await callHttpInferenceServer(url: url, modelName: modelName, prompt: prompt, systemPrompt: systemPrompt)
+        do {
+            let container = try await ensureLoaded()
 
-        case .localModelFile(let path):
-            if let defaultUrl = URL(string: "http://127.0.0.1:8080/v1/chat/completions") {
-                return await callHttpInferenceServer(url: defaultUrl, modelName: path, prompt: prompt, systemPrompt: systemPrompt)
+            let chat: [Chat.Message] = [
+                .system(systemPrompt),
+                .user(prompt),
+            ]
+
+            let result = try await container.perform { context in
+                let input = try await context.processor.prepare(input: .init(chat: chat))
+                return try MLXLMCommon.generate(
+                    input: input,
+                    parameters: GenerateParameters(maxTokens: 60, temperature: 0.3),
+                    context: context
+                )
             }
+
+            return result.output
+
+        } catch {
+            print("[OnDeviceLLMBackend] Inference error: \(error.localizedDescription)")
             return nil
         }
-    }
-
-    private func callHttpInferenceServer(url: URL, modelName: String, prompt: String, systemPrompt: String) async -> String? {
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.timeoutInterval = 3.0 // Low latency cap for live racing
-
-        // Format payload to standard OpenAI Chat Completions for MLX-LM server
-        let jsonPayload: [String: Any] = [
-            "model": modelName,
-            "messages": [
-                ["role": "system", "content": systemPrompt],
-                ["role": "user", "content": prompt]
-            ],
-            "temperature": 0.3,
-            "max_tokens": 60,
-            "stream": false
-        ]
-
-        do {
-            request.httpBody = try JSONSerialization.data(withJSONObject: jsonPayload)
-            let (data, response) = try await URLSession.shared.data(for: request)
-
-            guard (response as? HTTPURLResponse)?.statusCode == 200 else {
-                print("[OnDeviceLLMBackend] Server returned status code: \((response as? HTTPURLResponse)?.statusCode ?? 0)")
-                return nil
-            }
-
-            if let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-               let choices = json["choices"] as? [[String: Any]],
-               let firstMessage = choices.first?["message"] as? [String: Any],
-               let content = firstMessage["content"] as? String {
-                return content
-            }
-        } catch {
-            print("[OnDeviceLLMBackend] HTTP Inference Error: \(error.localizedDescription)")
-        }
-
-        return nil
     }
 
     // MARK: - Post-Generation Safety Net (§3.4)
@@ -125,19 +137,28 @@ public actor OnDeviceLLMBackend: VoiceAssistantBackend {
             return true
         }
 
-        let validSnapshotNumbers: [Double] = [
-            Double(context.lap),
-            Double(context.lapsTotal),
-            Double(context.position),
-            Double(context.totalCars),
-            Double(Int(context.fuelPct)),
-            Double(context.fuelLapsLeft),
-            Double(context.tyreFL),
-            Double(context.tyreFR),
-            Double(context.tyreRL),
-            Double(context.tyreRR),
-            Double(context.gapToBest ?? 0)
+        // Reads through context.frame, matching the real TelemetrySnapshot shape
+        // (frame + gapToBest), not a flat struct with its own duplicated fields.
+        let frame = context.frame
+        var validSnapshotNumbers: [Double] = [
+            Double(frame.currentLap),
+            Double(frame.lapsInRace),
+            Double(frame.currentPosition),
+            Double(frame.totalCars),
+            Double(Int(frame.fuelPercentage)),
+            Double(frame.tyreTempFL),
+            Double(frame.tyreTempFR),
+            Double(frame.tyreTempRL),
+            Double(frame.tyreTempRR),
         ]
+
+        // Only include gapToBest when it's genuinely available — defaulting a
+        // missing value to 0 would let the model say "0" and always pass,
+        // silently widening the safety net's blind spot exactly when there's
+        // no ground truth to check against.
+        if let gap = context.gapToBest {
+            validSnapshotNumbers.append(Double(gap))
+        }
 
         for num in extractedNumbers {
             let isPlausible = validSnapshotNumbers.contains { val in
@@ -151,4 +172,8 @@ public actor OnDeviceLLMBackend: VoiceAssistantBackend {
 
         return true
     }
+}
+
+public enum OnDeviceLLMError: Error {
+    case modelNotFound(String)
 }

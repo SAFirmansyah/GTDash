@@ -18,5 +18,4 @@ config.json
 generation_config.json
 GTDashEnv/
 Model/
-Model/mlx_model/model.safetensors 
-Model/model.safetensors
+GTDashProject/
