@@ -178,9 +178,9 @@ public class MockTelemetryGenerator {
         // Braking loads the fronts more; accelerating loads the rears more —
         // simplistic, but enough to visibly demonstrate the color-coded thresholds
         // during a demo run rather than sitting static the whole time.
-        let frontHeatInput: Float = isAccelerating ? 0.15 : 0.6
-        let rearHeatInput: Float = isAccelerating ? 0.6 : 0.1
-        let coolingRate: Float = 0.35
+        let frontHeatInput: Float = isAccelerating ? 0.15 : 0.3
+        let rearHeatInput: Float = isAccelerating ? 0.27 : 0.1
+        let coolingRate: Float = 0.2
 
         tyreTempFL = driftTemp(tyreTempFL, heatInput: frontHeatInput, coolingRate: coolingRate)
         tyreTempFR = driftTemp(tyreTempFR, heatInput: frontHeatInput, coolingRate: coolingRate)

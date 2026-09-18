@@ -36,9 +36,15 @@ public class GT7NetworkReceiver: @unchecked Sendable {
 
     private var activePacketType: GT7PacketType
     private var sessionMaxRPM: Float = 0.0
+    private var sessionMaxBoost: Float = 0.0
+    private var lastCarCode: Int32?
 
     public var onFrameReceived: ((TelemetryFrame) -> Void)?
     public var onStateChanged: ((GT7ConnectionState) -> Void)?
+    /// Fires with the responding PS5's IP address during auto-discovery, so the
+    /// Setup screen can populate the address field automatically (§2.4).
+    public var onAddressDiscovered: ((String) -> Void)?
+
     public private(set) var currentState: GT7ConnectionState = .idle {
         didSet {
             onStateChanged?(currentState)
@@ -131,6 +137,7 @@ public class GT7NetworkReceiver: @unchecked Sendable {
         }
 
         currentState = .testing
+        armTimeout(timeout, ipAddress: ipAddress)
 
         sendHeartbeat(to: ipAddress, heartbeatType: heartbeatType)
 
@@ -148,13 +155,17 @@ public class GT7NetworkReceiver: @unchecked Sendable {
     }
 
     /// Triggers auto-discovery by broadcasting a heartbeat to 255.255.255.255 (§2.2).
-    public func autoDiscover() {
+    /// On success, `onAddressDiscovered` fires with the responding PS5's IP.
+    public func autoDiscover(timeout: TimeInterval = 5.0) {
         currentState = .discovering
+        armTimeout(timeout, ipAddress: nil)
         sendHeartbeat(to: "255.255.255.255", heartbeatType: "C")
     }
 
     /// Stops listening and cancels active heartbeats.
     public func stop() {
+        timeoutWorkItem?.cancel()
+        timeoutWorkItem = nil
         heartbeatTimer?.invalidate()
         heartbeatTimer = nil
         readSource?.cancel()   // cancel handler closes the fd

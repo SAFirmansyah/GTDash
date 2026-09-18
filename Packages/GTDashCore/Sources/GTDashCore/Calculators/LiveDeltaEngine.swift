@@ -9,6 +9,12 @@ public class LiveDeltaEngine {
         public let distance: Float  // Cumulative meters s
         public let time: Float      // Seconds t from lap start
         public let position: SIMD3<Float>
+
+        public init(distance: Float, time: Float, position: SIMD3<Float>) {
+            self.distance = distance
+            self.time = time
+            self.position = position
+        }
     }
 
     public struct DeltaResult: Sendable {
@@ -16,6 +22,12 @@ public class LiveDeltaEngine {
         public let deltaSeconds: Float?
         public let formattedDelta: String
         public let isFasterThanBest: Bool?
+
+        public init(deltaSeconds: Float?, formattedDelta: String, isFasterThanBest: Bool?) {
+            self.deltaSeconds = deltaSeconds
+            self.formattedDelta = formattedDelta
+            self.isFasterThanBest = isFasterThanBest
+        }
     }
 
     private var currentLapPoints: [TrackPoint] = []

@@ -20,6 +20,27 @@ public struct TelemetryFrame {
     /// if maxAlertRPM is unavailable or zero.
     public let sessionMaxRPMObserved: Float
 
+    // MARK: - Boost Pressure (§5.4)
+    /// Raw boost value converted to bar: `RawValue - 1.0`. Negative = vacuum, positive = boost.
+    public let boostBar: Float
+    /// The highest positive boost (bar) observed this session for the current car.
+    /// Used as the +100% scaling ceiling, since there's no native max-boost field (§5.4).
+    public let sessionMaxBoostObserved: Float
+    /// Normalized 0–100% for display, per the confirmed UI decision: positive boost range
+    /// only — the vacuum/negative side isn't shown on this screen (UI spec §5, resolved
+    /// open question #2). Clamped to [0, 100].
+    public var boostPercentage: Float {
+        guard boostBar > 0, sessionMaxBoostObserved > 0 else { return 0 }
+        return min((boostBar / sessionMaxBoostObserved) * 100.0, 100.0)
+    }
+
+    // MARK: - Car Identity
+    /// Car identifier from the packet (offset 0x124). Used to detect car changes so that
+    /// per-car session-peak values (e.g. sessionMaxBoostObserved) can be reset correctly —
+    /// otherwise switching to a lower-boost car would leave the gauge scaled to the
+    /// previous car's higher ceiling.
+    public let carCode: Int32
+
     // MARK: - Speed & Motion
     public let speedKmh: Float
     public let speedMph: Float

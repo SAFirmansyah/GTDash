@@ -51,7 +51,6 @@ public struct DemoMode: View {
             // Main SprintMode Dashboard
             SprintMode(
                 frame: currentFrame,
-                deltaResult: deltaResult
             )
             .onReceive(timer) { _ in
                 if isLiveMockActive && !isStaticPreview {
